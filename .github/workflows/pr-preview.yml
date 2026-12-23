@@ -1,6 +1,6 @@
 # PRごとのプレビューURLとスクリーンショット
 # - PRを開く・pushする → gh-pages ブランチの pr-preview/pr-<番号>/ に置き、PRにURLとスクショをコメント
-# - PRを閉じる → そのフォルダを消す
+# - PRをマージせずに閉じる → そのフォルダを消す（マージされたPRのプレビューは残す）
 # 詳しくは docs/pr-preview.md
 name: PR preview
 
@@ -73,8 +73,8 @@ jobs:
           mkdir -p "pages/pr-preview/pr-$PR"
           rsync -a site/ "pages/pr-preview/pr-$PR/"
 
-      - name: プレビューを消す
-        if: github.event.action == 'closed'
+      - name: プレビューを消す（マージせずに閉じたPRだけ）
+        if: github.event.action == 'closed' && !github.event.pull_request.merged
         run: rm -rf "pages/pr-preview/pr-$PR"
 
       - name: gh-pages に push
@@ -110,10 +110,13 @@ jobs:
             const mine = comments.find((c) => c.user.type === "Bot" && c.body.includes(marker));
             let body;
             if (context.payload.action === "closed") {
-              // 触れるプレビューは消すが、スクショはgh-pagesの過去のコミットに残るので、表はそのまま残す
-              const note = context.payload.pull_request.merged ? "マージされたので" : "PRが閉じられたので";
+              // マージされたPRはプレビューを残す。マージせず閉じたPRは消す。スクショの表はどちらも残す
               if (!mine) return;
-              body = mine.body.replace(/\*\*URL:\*\*.*\n/, `**URL:** ${note}、触れるプレビューは削除しました（スクショは下に残っています）\n`);
+              if (context.payload.pull_request.merged) {
+                body = mine.body.replace(/\*\*URL:\*\*.*\n/, `**URL:** ${base}（マージ済み・この時点の版として残しています）\n`);
+              } else {
+                body = mine.body.replace(/\*\*URL:\*\*.*\n/, "**URL:** マージせずに閉じたので、触れるプレビューは削除しました（スクショは下に残っています）\n");
+              }
             } else {
               const { shots, errors } = JSON.parse(fs.readFileSync("shots.json", "utf8").trim().split("\n").pop());
               const cells = shots.map((f) => `<td align="center"><b>${f.replace(".png", "")}</b><br><a href="${raw}${f}"><img src="${raw}${f}" width="380"></a></td>`);
