@@ -78,6 +78,7 @@ jobs:
         run: rm -rf "pages/pr-preview/pr-$PR"
 
       - name: gh-pages に push
+        id: push
         run: |
           cd pages
           git add -A
@@ -87,9 +88,13 @@ jobs:
             git commit -m "PR #$PR のプレビューを${{ github.event.action == 'closed' && '削除' || '更新' }}"
             git push origin gh-pages
           fi
+          # スクショはこのコミットのファイルを直接表示する（Pagesの設定や反映待ちに左右されない）
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: PRにコメント
         uses: actions/github-script@v7
+        env:
+          PAGES_SHA: ${{ steps.push.outputs.sha }}
         with:
           script: |
             const fs = require("fs");
@@ -99,12 +104,14 @@ jobs:
             const repo = context.repo.repo;
             const base = `https://${owner.toLowerCase()}.github.io/${repo}/pr-preview/pr-${pr}/`;
             const sha = context.payload.pull_request.head.sha.slice(0, 7);
+            // 画像はgh-pagesのコミットから直接読む（URLが固定なのでキャッシュで古い画像も出ない）
+            const raw = `https://raw.githubusercontent.com/${owner}/${repo}/${process.env.PAGES_SHA}/pr-preview/pr-${pr}/screenshots/`;
             let body;
             if (context.payload.action === "closed") {
               body = `${marker}\nPRが閉じられたので、プレビューを削除しました。`;
             } else {
               const { shots, errors } = JSON.parse(fs.readFileSync("shots.json", "utf8").trim().split("\n").pop());
-              const cells = shots.map((f) => `<td align="center"><b>${f.replace(".png", "")}</b><br><a href="${base}screenshots/${f}"><img src="${base}screenshots/${f}?v=${sha}" width="380"></a></td>`);
+              const cells = shots.map((f) => `<td align="center"><b>${f.replace(".png", "")}</b><br><a href="${raw}${f}"><img src="${raw}${f}" width="380"></a></td>`);
               const rows = [];
               for (let i = 0; i < cells.length; i += 2) rows.push(`<tr>${cells.slice(i, i + 2).join("")}</tr>`);
               body = [
@@ -112,7 +119,7 @@ jobs:
                 `### プレビュー（${sha}）`,
                 `**URL:** ${base}`,
                 "",
-                "GitHub Pagesの反映に1〜2分かかります。画像が出ないときは少し待って再読み込みしてください。",
+                "URLはGitHub Pagesの反映に1〜2分かかります。スクショはすぐ見られます。",
                 "",
                 ...(errors.length ? [`> [!WARNING]\n> 画面を開いたときにスクリプトのエラーが出ました: ${errors.map((e) => "`" + e + "`").join(", ")}`, ""] : []),
                 `<table>${rows.join("")}</table>`,
