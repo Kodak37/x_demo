@@ -1,0 +1,49 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+body { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; }
+#stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #000; }
+.abs { position: absolute; }
+.site { position: absolute; overflow: hidden; background: #000; }
+.site iframe { position: absolute; border: 0; transform-origin: 0 0; background: #000; }
+/* 黄色い枠と吹き出し */
+.ring { position: absolute; border: 5px solid #ffd000; border-radius: 10px; box-shadow: 0 0 0 2px #1a1a1a, inset 0 0 0 1px rgba(0,0,0,.4); pointer-events: none; }
+.ring.round { border-radius: 9999px; }
+.callout { position: absolute; background: #ffd400; color: #111; border: 3px solid #1b1b1b; border-radius: 18px;
+  padding: .2em .7em; font-weight: 900; line-height: 1.5; white-space: nowrap; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+.badge { position: absolute; width: 1.6em; height: 1.6em; border-radius: 50%; background: #ffd400; color: #111; border: 3px solid #1b1b1b;
+  font-weight: 900; display: grid; place-items: center; line-height: 1; }
+.cursor { position: absolute; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+/* 右クリックメニュー */
+.menu { position: absolute; background: #fff; color: #1f1f1f; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.45); padding: .3em 0; }
+.menu .it { padding: .28em 1.2em; white-space: nowrap; line-height: 1.5; position: relative; }
+.menu .sep { height: 2px; background: #e3e3e3; margin: .25em 0; }
+.menu .hi { background: #d3e3fd; font-weight: 700; }
+.menu .hi::after { content: ""; position: absolute; inset: 0; border: 5px solid #ffd000; box-shadow: 0 0 0 2px #1a1a1a; }
+/* 開発者ツール（イメージ） */
+.dt { position: absolute; background: #fff; color: #1f1f1f; border-left: 3px solid #c7c7c7; overflow: hidden; }
+.dt .tabs { display: flex; align-items: flex-end; gap: 1.3em; padding: 0 .8em; height: 2.1em; border-bottom: 2px solid #e0e0e0; background: #f8f9fa; font-family: "Noto Sans CJK JP", sans-serif; }
+.dt .tab { padding: 0 .1em .25em; border-bottom: 4px solid transparent; color: #333; position: relative; }
+.dt .tab.on { color: #1a73e8; border-bottom-color: #1a73e8; }
+.dt .tab.ring-on::after { content: ""; position: absolute; inset: -.1em -.3em -.1em -.3em; border: 5px solid #ffd000; border-radius: 6px; box-shadow: 0 0 0 2px #1a1a1a; }
+.dt .bar { display: flex; align-items: center; gap: 1em; height: 1.85em; padding: 0 .8em; border-bottom: 2px solid #e0e0e0; color: #555; font-size: .82em; font-family: "Noto Sans CJK JP", sans-serif; }
+.dt .code { font-family: "DejaVu Sans Mono", "Noto Sans Mono CJK JP", monospace; padding: .35em 0; }
+.dt .ln { padding: 0 .6em; line-height: 1.62; white-space: pre; }
+.dt .ln.sel { background: #d4e6fb; }
+.dt .t { color: #881280; } .dt .a { color: #994500; } .dt .v { color: #1a1aa6; } .dt .x { color: #1f1f1f; }
+.dt .arrow { color: #5f6368; display: inline-block; width: 1em; }
+.dt .hl { outline: 5px solid #ffd000; outline-offset: 1px; border-radius: 4px; background: #fff3bf; box-shadow: 0 0 0 7px rgba(26,26,26,.85); }
+.dt .ed { outline: 3px solid #1a73e8; outline-offset: 2px; background: #fff; }
+.dt .con .ln { white-space: pre-wrap; word-break: break-all; padding-left: 1.7em; text-indent: -1.1em; }
+.dt .p { color: #1a73e8; font-weight: 700; } .dt .r { color: #9aa0a6; }
+.dt .caret { display: inline-block; width: 3px; height: 1.1em; background: #1a73e8; vertical-align: -.15em; }
+.dt .lower { position: absolute; left: 0; right: 0; bottom: 0; border-top: 2px solid #e0e0e0; padding: .3em .8em; color: #555; background: #fff; font-family: "Noto Sans CJK JP", sans-serif; }
+/* ブラウザの上の部分（イメージ） */
+.browser { position: absolute; background: #dee1e6; font-family: "Noto Sans CJK JP", sans-serif; color: #1f1f1f; }
+.browser .tabstrip { display: flex; gap: .3em; padding: .35em .8em 0; height: 2.1em; }
+.browser .btab { padding: .25em 1.4em; border-radius: 12px 12px 0 0; color: #333; position: relative; white-space: nowrap; }
+.browser .btab.on { background: #fff; }
+.browser .btab.ring-on::after { content: ""; position: absolute; inset: 0; border: 5px solid #ffd000; border-radius: 12px; box-shadow: 0 0 0 2px #1a1a1a; }
+.browser .toolbar { display: flex; align-items: center; gap: .9em; height: 2.1em; padding: 0 .8em; background: #fff; }
+.browser .nav { color: #5f6368; width: 1.2em; text-align: center; position: relative; }
+.browser .nav.ring-on::after { content: ""; position: absolute; inset: -.2em -.25em; border: 5px solid #ffd000; border-radius: 10px; box-shadow: 0 0 0 2px #1a1a1a; }
+.browser .url { flex: 1; background: #f1f3f4; border-radius: 9999px; padding: .1em .9em; color: #1f1f1f; }
