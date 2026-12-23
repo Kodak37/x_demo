@@ -70,17 +70,17 @@ const c = (name) => `<span class="t">&lt;/${name}&gt;</span>`;
 const dots = `<span class="x">…</span>`;
 const ar = (open) => `<span class="arrow">${open ? "▼" : "▶"}</span>`;
 const sp = (n) => `<span class="arrow"></span>`.repeat(n);
-function devtools({ x, y = 0, w = W - x, h = H - y, tab = "Elements", size = 32, lines = [], ringTab = false, lower = false, console: isCon = false }) {
+function devtools({ x, y = 0, w = W - x, h = H - y, tab = "Elements", size = 32, lines = [], ringTab = false, lower = false, console: isCon = false, noTabs = false }) {
   const tabs = ["Elements", "Console", "Sources", "Network"].map((t) => `<span class="tab${t === tab ? " on" : ""}${t === tab && ringTab ? " ring-on" : ""}">${t}</span>`).join("") + '<span class="tab">»</span>';
   const bar = isCon ? `<div class="bar"><span>⊘</span><span>top ▾</span><span>Filter</span></div>` : "";
-  const body = lines.map((l) => typeof l === "string" ? `<div class="ln">${l}</div>` : `<div class="ln${l.sel ? " sel" : ""}">${l.html}</div>`).join("");
+  const body = lines.flat().map((l) => typeof l === "string" ? `<div class="ln">${l}</div>` : `<div class="ln${l.sel ? " sel" : ""}">${l.html}</div>`).join("");
   const low = lower ? `<div class="lower">Styles　Computed　Layout</div>` : "";
-  return add("dt", { left: x, top: y, width: w, height: h, fontSize: size }, `<div class="tabs">${tabs}</div>${bar}<div class="code${isCon ? " con" : ""}">${body}</div>${low}`);
+  return add("dt", { left: x, top: y, width: w, height: h, fontSize: size }, `${noTabs ? "" : `<div class="tabs">${tabs}</div>`}${bar}<div class="code${isCon ? " con" : ""}">${body}</div>${low}`);
 }
-const P = (code) => code.split("\n").map((l, i) => `<span class="p">${i === 0 ? "›" : "&nbsp;"}</span> ${esc(l)}`).join("\n");
-const conCode = (code) => ({ html: P(code) });
-const conRes = (v) => ({ html: `<span class="r">‹</span> ${esc(v)}` });
-const conPrompt = () => ({ html: `<span class="p">›</span> <span class="caret"></span>` });
+const P = (code) => code.split("\n").map((l, i) => ({ html: `<span class="p">${i === 0 ? "›" : ""}</span>${esc(l)}` }));
+const conCode = (code) => P(code);
+const conRes = (v) => ({ html: `<span class="p r">‹</span>${esc(v)}` });
+const conPrompt = () => ({ html: `<span class="p">›</span><span class="caret"></span>` });
 
 function browser({ x = 0, y = 0, w = W, size = 28, tabs, url, ringReload = false }) {
   const t = tabs.map((b) => `<div class="btab${b.on ? " on" : ""}${b.ring ? " ring-on" : ""}">${esc(b.label)}</div>`).join("");
@@ -128,7 +128,9 @@ const SHOTS = {
     rs.forEach(([r, round], i) => {
       ring(r, round);
       const bx = Math.min(r.x + r.w + 14, W - 70);
-      badge(i === 0 ? r.x + r.w - 10 : bx, i === 0 ? r.y - 6 : r.y + r.h / 2 - 28, i + 1);
+      if (i === 0) badge(r.x + r.w - 10, r.y - 6, 1);
+      else if (i === 4) badge(r.x + r.w / 2 - 28, r.y - 64, 5);
+      else badge(bx, r.y + r.h / 2 - 28, i + 1);
     });
   },
 
@@ -145,7 +147,7 @@ const SHOTS = {
     const s = await site({ y: 0, h: H, scale: 0.776, fh: 960,
       origin: (q) => [q(".sidebar").left - 4, 0], rightSel: ".main", rightPad: 2 });
     const x = s.w;
-    devtools({ x, size: 30, lower: true, lines: [
+    devtools({ x, size: 27, lower: true, lines: [
       `<span class="x">&lt;!DOCTYPE html&gt;</span>`,
       sp(0) + o("html", { lang: "ja" }),
       sp(1) + ar(false) + o("head") + dots + c("head"),
@@ -157,7 +159,7 @@ const SHOTS = {
       sp(3) + ar(false) + o("aside", { class: "right-side" }) + dots + c("aside"),
       sp(2) + c("div"),
     ] });
-    callout(x + 120, H - 200, "これが開発者ツール", 50);
+    callout(x + 150, H - 132, "これが開発者ツール", 48);
   },
 
   async m1a() {
@@ -175,10 +177,10 @@ const SHOTS = {
     const r = pad(s.map(followersSel), 6);
     ring(r);
     const b = s.map("#followers-count");
-    const cx = b.x + b.w * 0.6, cy = b.y + b.h * 0.5;
-    const m = menu(PAGE_MENU, 32);
+    const cx = b.x + b.w + 2, cy = b.y + b.h * 0.45;
+    const m = menu(PAGE_MENU, 30);
     const mr = rectOf(m), hi = rectOf(m.querySelector(".hi"));
-    place(m, Math.min(cx + 44, W - mr.w - 8), Math.max(10, cy - (hi.y - mr.y) - hi.h / 2));
+    place(m, Math.min(cx + 40, W - mr.w - 8), Math.max(10, cy - (hi.y - mr.y) - hi.h / 2));
     cursor(cx, cy, 58);
     callout(28, H - 128, "「312」の上で右クリック", 50);
   },
@@ -359,15 +361,14 @@ const SHOTS = {
   },
 
   async change() {
-    const edited = CODE1.replace(/\+ 1,/, "+ 1<span class=\"hl\">000</span>,");
-    devtools({ x: 0, size: 26, tab: "Console", console: true, lines: [
-      conCode(CODE1), conRes("7"),
-      { html: P(CODE1).replace(/\+ 1,/, '+ 1<span class="hl">000</span>,') },
-    ] });
+    const second = P(CODE1);
+    second[second.length - 1] = { html: second[second.length - 1].html.replace(/\+ 1,/, '+ 1<span class="hl">000</span>,') };
+    devtools({ x: 0, size: 25, tab: "Console", console: true, noTabs: true, lines: [conCode(CODE1), conRes("7"), second] });
     const last = [...document.querySelectorAll(".ln")].pop();
     const lr = rectOf(last);
-    callout(40, lr.y + lr.h + 22, "↑キーで 3行 がもう一度出る", 40);
-    callout(40, lr.y + lr.h + 112, "1 の後ろに 000 を足す", 40);
+    const a = callout(30, lr.y + lr.h + 26, "↑キーで 3行 がもう一度出る", 36);
+    const ar2 = rectOf(a);
+    callout(30, ar2.y + ar2.h + 16, "1 の後ろに 000 を足す", 36);
   },
 
   async flashy() {
@@ -375,9 +376,9 @@ const SHOTS = {
       origin: (q) => [q(".sidebar").left - 4, 0], rightSel: ".main", rightPad: 2,
       setup: async (win, doc) => { toProfile(win, doc); await sleep(200); win.eval(CODE2); await sleep(3600); } });
     devtools({ x: s.w, size: 32, tab: "Console", console: true, lines: [
-      { html: `<span class="p">›</span> ${esc('const emoji = "🦍";')}` },
-      { html: `<span class="p">&nbsp;</span> ${esc("const speed = 5;")}` },
-      { html: `<span class="p">&nbsp;</span> …` },
+      { html: `<span class="p">›</span>${esc('const emoji = "🦍";')}` },
+      { html: `<span class="p"></span>${esc("const speed = 5;")}` },
+      { html: `<span class="p"></span>…` },
       conRes("12"),
     ] });
     callout(220, H - 120, "画面がド派手に！", 56);

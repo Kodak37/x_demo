@@ -47,3 +47,5 @@ body { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; }
 .browser .nav { color: #5f6368; width: 1.2em; text-align: center; position: relative; }
 .browser .nav.ring-on::after { content: ""; position: absolute; inset: -.2em -.25em; border: 5px solid #ffd000; border-radius: 10px; box-shadow: 0 0 0 2px #1a1a1a; }
 .browser .url { flex: 1; background: #f1f3f4; border-radius: 9999px; padding: .1em .9em; color: #1f1f1f; }
+.dt .con .ln { padding-left: 1.9em; text-indent: -1.3em; }
+.dt .con .p { display: inline-block; width: 1.3em; text-indent: 0; }
