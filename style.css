@@ -780,3 +780,175 @@ button { font-family: inherit; }
 .compose-close:active {
   transform: scale(0.94);
 }
+
+/* =====================================================================
+   追加画面（メッセージ／ポスト詳細／ブックマーク／Yアシスタント／他の人のプロフィール）
+   ===================================================================== */
+
+/* メッセージとYアシスタントは右カラムを隠して横に広げる */
+.layout.is-wide .main { width: 990px; }
+.layout.is-wide .right-side { display: none; }
+@media (max-width: 1300px) { .layout.is-wide .main { width: auto; flex: 1; max-width: 990px; } }
+
+.user-link { cursor: pointer; }
+.post-meta .name.user-link:hover { text-decoration: underline; }
+.initial-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: #fff; font-weight: 700; flex-shrink: 0;
+}
+
+/* ---------- メッセージ ---------- */
+.dm-layout { display: flex; height: 100vh; }
+.dm-list { width: 390px; flex-shrink: 0; border-right: 1px solid #2f3336; overflow-y: auto; }
+.dm-search {
+  margin: 4px 16px 12px; height: 40px; border: 1px solid #2f3336; border-radius: 9999px;
+  color: #71767b; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+}
+.dm-search .search-input-icon { width: 16px; height: 16px; }
+.dm-thread-item {
+  display: flex; gap: 12px; padding: 16px; cursor: pointer;
+  border-right: 2px solid transparent;
+}
+.dm-thread-item:hover { background: rgba(255,255,255,0.03); }
+.dm-thread-item.active { background: #16181c; border-right-color: #1d9bf0; }
+.dm-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+.dm-thread-texts { flex: 1; min-width: 0; }
+.dm-thread-top { display: flex; gap: 4px; white-space: nowrap; }
+.dm-name { font-weight: 700; }
+.dm-sub { color: #71767b; overflow: hidden; text-overflow: ellipsis; }
+.dm-preview { color: #71767b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.dm-room { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dm-conversation { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dm-room-header {
+  height: 53px; flex-shrink: 0; padding: 0 16px; display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid #2f3336; font-size: 17px; font-weight: 700;
+}
+.dm-room-header img, .dm-room-header .initial-avatar { width: 32px; height: 32px; border-radius: 50%; font-size: 13px; }
+.dm-messages { flex: 1; overflow-y: auto; padding: 0 16px 16px; display: flex; flex-direction: column; }
+.dm-intro {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+  padding: 20px 16px 28px; margin: 0 -16px 8px; border-bottom: 1px solid #2f3336;
+}
+.dm-intro:hover { background: rgba(255,255,255,0.03); }
+.dm-intro img { width: 64px; height: 64px; border-radius: 50%; margin-bottom: 4px; }
+.dm-intro-name { font-weight: 700; }
+.dm-day { align-self: center; color: #71767b; font-size: 13px; margin: 12px 0 8px; }
+.dm-msg { display: flex; flex-direction: column; margin-bottom: 4px; }
+.dm-msg.them { align-items: flex-start; }
+.dm-msg.me { align-items: flex-end; }
+.dm-sender { color: #71767b; font-size: 13px; margin: 0 0 2px 4px; }
+.dm-bubble {
+  max-width: 400px; padding: 10px 16px; border-radius: 22px; color: #fff;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.dm-msg.them .dm-bubble { background: #2f3336; border-bottom-left-radius: 4px; }
+.dm-msg.me .dm-bubble { background: #1d9bf0; border-bottom-right-radius: 4px; }
+.dm-time { color: #71767b; font-size: 13px; margin: 4px 4px 6px; }
+
+.dm-composer {
+  flex-shrink: 0; margin: 8px 12px 12px; height: 44px; border-radius: 16px; background: #202327;
+  display: flex; align-items: center; gap: 2px; padding: 0 6px;
+}
+.dm-composer input {
+  flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+  color: #e7e9ea; font-size: 15px; font-family: inherit; padding: 0 6px;
+}
+.dm-composer input::placeholder { color: #71767b; }
+.dm-tool {
+  width: 34px; height: 34px; border: none; background: none; border-radius: 9999px; color: #1d9bf0;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+}
+.dm-tool:hover { background: rgba(29,155,240,0.1); }
+.dm-tool svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- ポスト詳細 ---------- */
+.post { cursor: pointer; }
+.post-detail { padding: 12px 16px 0; }
+.post-detail-head { display: flex; align-items: center; gap: 8px; }
+.post-detail-head .avatar { width: 40px; height: 40px; border-radius: 50%; }
+.post-detail-names { flex: 1; min-width: 0; }
+.post-detail-names .name { font-weight: 700; }
+.post-detail-names .handle { color: #71767b; }
+.post-detail-head .post-more { margin: 0; }
+.post-detail-text { margin: 12px 0; font-size: 17px; line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.post-detail-image img { width: 100%; border-radius: 16px; border: 1px solid #2f3336; display: block; margin-bottom: 12px; }
+.post-detail-time { color: #71767b; padding-bottom: 16px; border-bottom: 1px solid #2f3336; }
+.post-detail-time b { color: #e7e9ea; }
+.post-detail-stats { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid #2f3336; color: #71767b; }
+.post-detail-stats b { color: #e7e9ea; }
+.post-detail-actions { display: flex; justify-content: space-around; padding: 4px 0; border-bottom: 1px solid #2f3336; color: #71767b; }
+.post-detail-actions .post-action svg { width: 22px; height: 22px; }
+.post-detail-actions .post-action { padding: 8px; }
+.detail-reply { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #2f3336; }
+.detail-reply .avatar { width: 40px; height: 40px; border-radius: 50%; }
+.detail-reply input {
+  flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+  color: #e7e9ea; font-size: 20px; line-height: 24px; font-family: inherit;
+}
+.detail-reply input::placeholder { color: #71767b; }
+.quick-compose-btn:disabled { opacity: 0.5; cursor: default; }
+.detail-reply .quick-compose-btn:not(:disabled) { opacity: 1; }
+.reply-to { color: #71767b; }
+.reply-to span { color: #1d9bf0; }
+.no-replies { color: #71767b; padding: 24px 16px; text-align: center; }
+
+/* ---------- ブックマーク ---------- */
+.bookmark-search { margin-top: 12px; }
+#bookmark-list { border-top: 1px solid #2f3336; }
+.empty-state { padding: 40px 32px; max-width: 400px; margin: 0 auto; }
+.empty-title { font-size: 31px; line-height: 36px; font-weight: 800; margin-bottom: 8px; }
+.empty-body { color: #71767b; }
+
+/* ---------- Yアシスタント ---------- */
+.assistant-note { color: #71767b; font-size: 13px; font-weight: 400; }
+.assistant-wrap {
+  width: 680px; max-width: calc(100% - 32px); margin: 0 auto; height: calc(100vh - 54px);
+  display: flex; flex-direction: column; gap: 12px; padding: 16px 0;
+}
+.assistant-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.assistant-hello { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 0 16px; }
+.assistant-logo {
+  width: 56px; height: 56px; border-radius: 16px; background: #16181c; border: 1px solid #2f3336;
+  display: flex; align-items: center; justify-content: center; color: #1d9bf0;
+}
+.assistant-logo svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.assistant-hello-title { font-size: 28px; line-height: 34px; font-weight: 800; }
+.assistant-q { align-self: flex-end; max-width: 480px; padding: 12px 16px; border-radius: 20px; background: #2f3336; white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-a { display: flex; gap: 12px; line-height: 24px; }
+.assistant-a svg { width: 24px; height: 24px; flex-shrink: 0; margin-top: 2px; fill: none; stroke: #1d9bf0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.assistant-a.typing .assistant-a-text { color: #71767b; }
+.assistant-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.assistant-chip {
+  height: 36px; padding: 0 16px; border: 1px solid #2f3336; border-radius: 9999px;
+  background: transparent; color: #e7e9ea; font-size: 14px; cursor: pointer;
+}
+.assistant-chip:hover { background: rgba(231,233,234,0.1); }
+.assistant-input {
+  height: 56px; border: 1px solid #2f3336; border-radius: 28px; background: #16181c;
+  display: flex; align-items: center; gap: 8px; padding: 0 8px 0 20px;
+}
+.assistant-input:focus-within { border-color: #1d9bf0; }
+.assistant-input input {
+  flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+  color: #e7e9ea; font-size: 15px; font-family: inherit;
+}
+.assistant-input input::placeholder { color: #71767b; }
+.assistant-send {
+  width: 40px; height: 40px; border: none; border-radius: 50%; background: #eff3f4; color: #0f1419;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.assistant-send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 他の人のプロフィール ---------- */
+.user-cover { display: block; background: linear-gradient(135deg, #f91880, #7856ff); }
+.user-actions { float: right; display: flex; gap: 8px; margin-top: 12px; }
+.icon-btn {
+  width: 36px; height: 36px; border: 1px solid #536471; border-radius: 50%; background: none; color: #e7e9ea;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.icon-btn:hover { background: rgba(231,233,234,0.1); }
+.icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.user-follow-btn { height: 36px; padding: 0 16px; font-size: 15px; }
+.follows-you { margin-left: 4px; padding: 1px 4px; border-radius: 4px; background: #202327; color: #71767b; font-size: 12px; }
+#user-posts .empty-body { padding: 24px 16px; text-align: center; }
