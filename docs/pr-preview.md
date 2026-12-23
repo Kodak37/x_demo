@@ -1,0 +1,66 @@
+# PRプレビュー（プレビューURL＋スクリーンショット）設計
+
+## 目的
+
+PRの見た目を、ブランチを手元に落とさずに確認できるようにする。
+
+- **プレビューURL**: PRの内容をそのまま公開した専用のURL。ブラウザで実際に触って確かめる用
+- **スクリーンショット**: 左メニューの各画面の画像をPRのコメントに並べる。開かなくても一目で分かる用（スマホでの確認向け）
+
+## 全体の流れ
+
+```
+PRを開く / pushする
+  └─ .github/workflows/pr-preview.yml
+       1. PRのブランチを取得し、公開するファイルだけを集める（.github と docs は除く）
+       2. Playwright で左メニューの各画面を 1280×900 で撮影 → screenshots/ に保存
+       3. gh-pages ブランチの pr-preview/pr-<番号>/ に置いて push
+       4. PRに「プレビューURL＋スクショ表」を1件だけコメント（以後は同じコメントを更新）
+
+PRを閉じる（マージ含む）
+  └─ 同じワークフローが pr-preview/pr-<番号>/ を消し、コメントを「削除しました」に更新
+
+master に push（PRのマージ含む）
+  └─ .github/workflows/deploy.yml
+       master の内容を gh-pages の直下に反映（pr-preview/ は消さずに残す）
+```
+
+## 公開場所
+
+GitHub Pages の公開元を **`gh-pages` ブランチの `/`（ルート）** にする。
+
+| 内容 | gh-pages 上の場所 | URL |
+|---|---|---|
+| 本番（master） | `/` | https://kodak37.github.io/x_demo/ |
+| PR #N のプレビュー | `/pr-preview/pr-N/` | https://kodak37.github.io/x_demo/pr-preview/pr-N/ |
+| PR #N のスクショ | `/pr-preview/pr-N/screenshots/<画面名>.png` | 上のURLの下 |
+
+`.nojekyll` を置いて、GitHub Pages の Jekyll 処理を止めている（そのままのファイルを配信するため）。
+
+## スクリーンショットの撮り方
+
+- スクリプト: `.github/scripts/screenshots.mjs`
+- 撮る画面: `index.html` の左メニューで `data-view` を持つ項目すべて（画面を足すと自動で撮影対象になる）
+- サイズ: 1280×900、言語は日本語
+- 画面を開いたときにスクリプトのエラーが出たら、PRのコメントに警告を出す（プレビュー自体は出す）
+- コメントの画像URLには `?v=<コミット>` を付けて、古い画像がキャッシュで出ないようにしている
+
+## 決めたこと・制約
+
+- **外部のActionは使わない**: GitHub公式の `actions/checkout`・`actions/setup-node`・`actions/github-script` と、git コマンドだけで組んでいる（依存を減らし、中身を読めば全部分かるようにするため）
+- **gh-pages への push は1本ずつ**: 両ワークフローで `concurrency: gh-pages` を共有して、同時に push してぶつからないようにしている
+- **フォークからのPRは対象外**: 書き込み権限がないため
+- **プレビューは公開**: リポジトリが公開なので、プレビューURLも誰でも見られる（本番と同じ扱い。`robots.txt` と `noindex` で検索には載らない）
+- **反映に1〜2分**: gh-pages に push してから GitHub Pages が更新されるまで少し時間がかかる
+- **費用**: 公開リポジトリなので GitHub Actions は無料
+
+## 導入手順（最初の1回だけ）
+
+1. このPRをマージする → `deploy.yml` が動いて `gh-pages` ブランチができる
+2. GitHub の **Settings → Pages → Build and deployment** で、Source を「Deploy from a branch」、Branch を **`gh-pages` / `/ (root)`** にして Save
+3. 本番URLが今まで通り開けることを確認する
+4. 以後はPRを開けば自動でコメントが付く（すでに開いているPRは、次に push したときに付く）
+
+## 戻したいとき
+
+Settings → Pages の Branch を `master` に戻し、`.github/workflows/` の2ファイルを消す。`gh-pages` ブランチは消してよい。
