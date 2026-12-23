@@ -1,0 +1,49 @@
+# master の内容を gh-pages ブランチの直下に置いて、本番のGitHub Pagesにする
+# pr-preview/ フォルダ（PRのプレビュー）は消さずに残す。詳しくは docs/pr-preview.md
+name: Deploy site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: gh-pages に反映
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$REMOTE" gh-pages >/dev/null; then
+            git clone --depth 1 --branch gh-pages "$REMOTE" pages
+          else
+            git init -b gh-pages pages
+            git -C pages remote add origin "$REMOTE"
+          fi
+          # pr-preview/ と .git 以外を入れ替える
+          rsync -a --delete \
+            --exclude '.git' --exclude '.github' --exclude 'docs' \
+            --filter 'P pr-preview/' --filter 'P .git/' \
+            src/ pages/
+          touch pages/.nojekyll
+          cd pages
+          git add -A
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "master ${GITHUB_SHA::7} を公開"
+            git push origin gh-pages
+          fi

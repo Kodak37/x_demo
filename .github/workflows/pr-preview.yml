@@ -1,0 +1,127 @@
+# PRごとのプレビューURLとスクリーンショット
+# - PRを開く・pushする → gh-pages ブランチの pr-preview/pr-<番号>/ に置き、PRにURLとスクショをコメント
+# - PRを閉じる → そのフォルダを消す
+# 詳しくは docs/pr-preview.md
+name: PR preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# gh-pages への push が重ならないように、全体で1本ずつ動かす
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    # フォークからのPRは書き込み権限がないので対象外
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: PRのブランチを取得
+        if: github.event.action != 'closed'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: src
+
+      - name: 公開するファイルだけを集める
+        if: github.event.action != 'closed'
+        run: |
+          mkdir -p site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'docs' src/ site/
+
+      - name: Node.js を用意
+        if: github.event.action != 'closed'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: スクリーンショットを撮る
+        if: github.event.action != 'closed'
+        run: |
+          npm install --no-save --prefix ./tools playwright@1.49.1
+          NODE_PATH=./tools/node_modules npx --prefix ./tools playwright install --with-deps chromium
+          (cd site && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          sleep 1
+          cp src/.github/scripts/screenshots.mjs tools/screenshots.mjs
+          node tools/screenshots.mjs http://localhost:8000/index.html site/screenshots | tee shots.json
+
+      - name: gh-pages ブランチを用意
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages >/dev/null; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pages
+          else
+            git init -b gh-pages pages
+            git -C pages remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+          touch pages/.nojekyll
+
+      - name: プレビューを置く
+        if: github.event.action != 'closed'
+        run: |
+          rm -rf "pages/pr-preview/pr-$PR"
+          mkdir -p "pages/pr-preview/pr-$PR"
+          rsync -a site/ "pages/pr-preview/pr-$PR/"
+
+      - name: プレビューを消す
+        if: github.event.action == 'closed'
+        run: rm -rf "pages/pr-preview/pr-$PR"
+
+      - name: gh-pages に push
+        run: |
+          cd pages
+          git add -A
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "PR #$PR のプレビューを${{ github.event.action == 'closed' && '削除' || '更新' }}"
+            git push origin gh-pages
+          fi
+
+      - name: PRにコメント
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const pr = context.payload.pull_request.number;
+            const marker = "<!-- pr-preview -->";
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const base = `https://${owner.toLowerCase()}.github.io/${repo}/pr-preview/pr-${pr}/`;
+            const sha = context.payload.pull_request.head.sha.slice(0, 7);
+            let body;
+            if (context.payload.action === "closed") {
+              body = `${marker}\nPRが閉じられたので、プレビューを削除しました。`;
+            } else {
+              const { shots, errors } = JSON.parse(fs.readFileSync("shots.json", "utf8").trim().split("\n").pop());
+              const cells = shots.map((f) => `<td align="center"><b>${f.replace(".png", "")}</b><br><a href="${base}screenshots/${f}"><img src="${base}screenshots/${f}?v=${sha}" width="380"></a></td>`);
+              const rows = [];
+              for (let i = 0; i < cells.length; i += 2) rows.push(`<tr>${cells.slice(i, i + 2).join("")}</tr>`);
+              body = [
+                marker,
+                `### プレビュー（${sha}）`,
+                `**URL:** ${base}`,
+                "",
+                "GitHub Pagesの反映に1〜2分かかります。画像が出ないときは少し待って再読み込みしてください。",
+                "",
+                ...(errors.length ? [`> [!WARNING]\n> 画面を開いたときにスクリプトのエラーが出ました: ${errors.map((e) => "`" + e + "`").join(", ")}`, ""] : []),
+                `<table>${rows.join("")}</table>`,
+              ].join("\n");
+            }
+            const { data: comments } = await github.rest.issues.listComments({ owner, repo, issue_number: pr, per_page: 100 });
+            const mine = comments.find((c) => c.user.type === "Bot" && c.body.includes(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr, body });
+            }
