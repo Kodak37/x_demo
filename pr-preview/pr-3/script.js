@@ -38,7 +38,7 @@ function showView(name) {
   document.querySelector(".layout").classList.toggle("is-wide", !!target && target.classList.contains("view-wide"));
   if (name === "bookmarks" && typeof renderBookmarks === "function") renderBookmarks();
   window.scrollTo(0, 0);
-  document.querySelectorAll(".view").forEach((v) => {
+  document.querySelectorAll("section.view").forEach((v) => {
     v.style.display = v.id === `view-${name}` ? "" : "none";
   });
   document.querySelectorAll(".nav-item[data-view]").forEach((item) => {
