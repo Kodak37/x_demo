@@ -13,6 +13,8 @@ const NAV_TITLE_LABELS = {
   messages: "メッセージ",
   assistant: "Yアシスタント",
   bookmarks: "ブックマーク",
+  communities: "コミュニティ",
+  premium: "プレミアム",
   post: "ポスト",
   user: "プロフィール",
 };
@@ -624,4 +626,78 @@ document.getElementById("assistant-form").addEventListener("submit", (e) => {
   const input = document.getElementById("assistant-input");
   askAssistant(input.value);
   input.value = "";
+});
+
+/* ---------------- 画面下の短い通知 ---------------- */
+let toastTimer = null;
+function showToast(text) {
+  const toast = document.getElementById("toast");
+  toast.textContent = text;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+/* ---------------- コミュニティ（参加でメンバー数+1） ---------------- */
+document.querySelectorAll(".community-join").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const joined = btn.classList.toggle("following");
+    btn.textContent = joined ? "参加中" : "参加する";
+    const members = btn.closest(".community-item").querySelector(".community-members");
+    members.textContent = (parseCount(members) + (joined ? 1 : -1)).toLocaleString("ja-JP");
+  });
+});
+
+/* ---------------- プレミアム（プラン選択のみ。購入はできない） ---------------- */
+document.querySelectorAll(".billing-opt").forEach((opt) => {
+  opt.addEventListener("click", () => {
+    document.querySelectorAll(".billing-opt").forEach((o) => o.classList.toggle("active", o === opt));
+    document.querySelectorAll(".plan-amount").forEach((a) => {
+      a.textContent = a.dataset[opt.dataset.billing];
+    });
+  });
+});
+document.querySelectorAll(".plan-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    document.querySelectorAll(".plan-card").forEach((c) => c.classList.toggle("selected", c === card));
+    document.getElementById("premium-msg").textContent = "";
+  });
+});
+document.getElementById("premium-buy").addEventListener("click", () => {
+  const plan = document.querySelector(".plan-card.selected .plan-name").textContent;
+  document.getElementById("premium-msg").textContent = `「${plan}」を選びました。授業用デモなので、実際の購入はできません。`;
+});
+
+/* ---------------- もっと見るメニュー・各所の移動ボタン ---------------- */
+const moreBtn = document.getElementById("more-menu-btn");
+const moreMenu = document.getElementById("more-menu");
+moreBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (!moreMenu.hidden) {
+    moreMenu.hidden = true;
+    return;
+  }
+  moreMenu.style.left = `${moreBtn.offsetLeft}px`;
+  // 本家と同じく、ボタンの上に開く
+  moreMenu.style.top = "auto";
+  moreMenu.style.bottom = `${moreBtn.closest(".sidebar").clientHeight - moreBtn.offsetTop + 4}px`;
+  moreMenu.hidden = false;
+});
+document.addEventListener("click", (e) => {
+  const go = e.target.closest("[data-go]");
+  if (!go) {
+    if (!e.target.closest("#more-menu")) moreMenu.hidden = true;
+    return;
+  }
+  moreMenu.hidden = true;
+  const dest = go.dataset.go;
+  if (dest === "edit-profile") {
+    showView("profile");
+    openEditProfile();
+  } else if (dest === "about") {
+    showToast("Y は授業用に作った架空のSNSです。書き換えた内容はF5で元に戻ります。");
+  } else {
+    showView(dest);
+  }
 });

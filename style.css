@@ -952,3 +952,61 @@ button { font-family: inherit; }
 .user-follow-btn { height: 36px; padding: 0 16px; font-size: 15px; }
 .follows-you { margin-left: 4px; padding: 1px 4px; border-radius: 4px; background: #202327; color: #71767b; font-size: 12px; }
 #user-posts .empty-body { padding: 24px 16px; text-align: center; }
+
+/* ---------- コミュニティ ---------- */
+.community-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #2f3336; }
+.community-item:hover { background: rgba(255,255,255,0.03); }
+.community-icon {
+  width: 64px; height: 64px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; font-weight: 800;
+}
+.community-texts { flex: 1; min-width: 0; }
+.community-texts .bold { font-weight: 700; }
+.community-texts .sub { color: #71767b; font-size: 13px; }
+.community-desc { margin-top: 4px; }
+.community-join { flex-shrink: 0; margin-top: 4px; }
+
+/* ---------- プレミアム ---------- */
+.premium-hero { text-align: center; padding: 32px 16px 20px; }
+.premium-hero-title { font-size: 31px; line-height: 36px; font-weight: 800; }
+.premium-hero-sub { color: #71767b; margin-top: 8px; }
+.billing-toggle { display: inline-flex; margin-top: 20px; padding: 4px; border-radius: 9999px; background: #202327; }
+.billing-opt {
+  border: none; background: none; color: #e7e9ea; font-weight: 700; font-size: 15px;
+  padding: 8px 20px; border-radius: 9999px; cursor: pointer;
+}
+.billing-opt.active { background: #000; }
+.billing-save { color: #00ba7c; font-size: 12px; margin-left: 4px; }
+.plan-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 16px; }
+.plan-card { border: 1px solid #2f3336; border-radius: 16px; padding: 16px; cursor: pointer; }
+.plan-card:hover { background: rgba(255,255,255,0.03); }
+.plan-card.selected { border: 2px solid #1d9bf0; padding: 15px; }
+.plan-name { font-weight: 800; font-size: 17px; }
+.plan-price { margin: 8px 0 12px; font-size: 13px; color: #71767b; }
+.plan-amount { font-size: 26px; line-height: 30px; font-weight: 800; color: #e7e9ea; }
+.plan-features { margin: 0; padding-left: 18px; color: #e7e9ea; font-size: 14px; line-height: 22px; }
+.premium-footer { padding: 20px 16px 32px; text-align: center; }
+.premium-buy { width: 100%; max-width: 360px; height: 48px; font-size: 17px; }
+.premium-msg { color: #71767b; margin-top: 12px; min-height: 20px; }
+
+/* ---------- もっと見るメニュー ---------- */
+.more-menu {
+  position: absolute; z-index: 50; min-width: 260px; padding: 8px 0;
+  background: #000; border-radius: 16px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.2), 0 0 3px 1px rgba(255,255,255,0.15);
+}
+.more-menu[hidden] { display: none; }
+.more-menu-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px;
+  border: none; background: none; color: #e7e9ea; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer;
+}
+.more-menu-item:hover { background: rgba(231,233,234,0.1); }
+.more-menu-item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 画面下の通知メッセージ ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 2000;
+  max-width: 90vw; padding: 12px 20px; border-radius: 8px; background: #1d9bf0; color: #fff;
+  font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+}
+.toast.show { opacity: 1; }

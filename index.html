@@ -61,10 +61,17 @@
     <div class="nav-item" data-view="messages"><svg class="nav-icon"><use href="#i-mail"></use></svg><span class="nav-label">メッセージ</span></div>
     <div class="nav-item" data-view="assistant"><svg class="nav-icon"><use href="#i-sparkle"></use></svg><span class="nav-label">Yアシスタント</span></div>
     <div class="nav-item" data-view="bookmarks"><svg class="nav-icon"><use href="#i-bookmark"></use></svg><span class="nav-label">ブックマーク</span></div>
-    <div class="nav-item"><svg class="nav-icon"><use href="#i-users"></use></svg><span class="nav-label">コミュニティ</span></div>
-    <div class="nav-item"><svg class="nav-icon"><use href="#i-star"></use></svg><span class="nav-label">プレミアム</span></div>
+    <div class="nav-item" data-view="communities"><svg class="nav-icon"><use href="#i-users"></use></svg><span class="nav-label">コミュニティ</span></div>
+    <div class="nav-item" data-view="premium"><svg class="nav-icon"><use href="#i-star"></use></svg><span class="nav-label">プレミアム</span></div>
     <div class="nav-item" data-view="profile"><svg class="nav-icon"><use href="#i-user"></use></svg><span class="nav-label">プロフィール</span></div>
-    <div class="nav-item"><svg class="nav-icon"><use href="#i-more"></use></svg><span class="nav-label">もっと見る</span></div>
+    <div class="nav-item" id="more-menu-btn"><svg class="nav-icon"><use href="#i-more"></use></svg><span class="nav-label">もっと見る</span></div>
+    <div class="more-menu" id="more-menu" hidden>
+      <button type="button" class="more-menu-item" data-go="edit-profile"><svg><use href="#i-user"></use></svg>プロフィールを編集</button>
+      <button type="button" class="more-menu-item" data-go="bookmarks"><svg><use href="#i-bookmark"></use></svg>ブックマーク</button>
+      <button type="button" class="more-menu-item" data-go="communities"><svg><use href="#i-users"></use></svg>コミュニティ</button>
+      <button type="button" class="more-menu-item" data-go="premium"><svg><use href="#i-star"></use></svg>プレミアム</button>
+      <button type="button" class="more-menu-item" data-go="about"><svg><use href="#i-settings"></use></svg>このサイトについて</button>
+    </div>
 
     <button class="post-btn" id="open-compose"><span class="post-btn-label">ポストする</span></button>
 
@@ -662,6 +669,101 @@
       <div id="user-posts"></div>
     </section>
 
+    <!-- ---------------- コミュニティ ビュー（参加ボタンはその場だけ反映） ---------------- -->
+    <section class="view" id="view-communities" style="display:none;">
+      <div class="top-header with-back">
+        <button class="header-back" type="button" data-back="home" title="戻る"><svg><use href="#i-arrow-left"></use></svg></button>
+        <div class="top-header-texts"><div class="top-header-title">コミュニティ</div></div>
+      </div>
+      <h2 class="section-title">見つける</h2>
+      <div class="community-item">
+        <div class="community-icon" style="background:#7856ff;">プ</div>
+        <div class="community-texts">
+          <div class="bold">プロコン部</div>
+          <div class="sub"><span class="community-members">32</span>人のメンバー · 部活動</div>
+          <div class="community-desc">作ったアプリやゲームを見せ合う部活のコミュニティです</div>
+        </div>
+        <button class="follow-btn community-join" type="button">参加する</button>
+      </div>
+      <div class="community-item">
+        <div class="community-icon" style="background:#1d9bf0;">W</div>
+        <div class="community-texts">
+          <div class="bold">Web制作はじめの一歩</div>
+          <div class="sub"><span class="community-members">1,280</span>人のメンバー · テクノロジー</div>
+          <div class="community-desc">HTMLとCSSを触り始めた人のための質問・作品共有の場</div>
+        </div>
+        <button class="follow-btn community-join" type="button">参加する</button>
+      </div>
+      <div class="community-item">
+        <div class="community-icon" style="background:#00ba7c;">オ</div>
+        <div class="community-texts">
+          <div class="bold">オープンキャンパス参加者</div>
+          <div class="sub"><span class="community-members">86</span>人のメンバー · 学校</div>
+          <div class="community-desc">体験授業の感想や、当日の写真を共有しよう</div>
+        </div>
+        <button class="follow-btn community-join" type="button">参加する</button>
+      </div>
+      <div class="community-item">
+        <div class="community-icon" style="background:#f91880;">カ</div>
+        <div class="community-texts">
+          <div class="bold">カフェめぐり部</div>
+          <div class="sub"><span class="community-members">412</span>人のメンバー · 趣味</div>
+          <div class="community-desc">行ってよかったカフェを写真つきで紹介しあうコミュニティ</div>
+        </div>
+        <button class="follow-btn community-join" type="button">参加する</button>
+      </div>
+    </section>
+
+    <!-- ---------------- プレミアム ビュー（授業用デモなので購入はできない） ---------------- -->
+    <section class="view" id="view-premium" style="display:none;">
+      <div class="top-header with-back">
+        <button class="header-back" type="button" data-back="home" title="戻る"><svg><use href="#i-arrow-left"></use></svg></button>
+        <div class="top-header-texts"><div class="top-header-title">プレミアム</div></div>
+      </div>
+      <div class="premium-hero">
+        <div class="premium-hero-title">プレミアムにアップグレード</div>
+        <div class="premium-hero-sub">授業用デモの架空プランです。実際には購入できません。</div>
+        <div class="billing-toggle">
+          <button type="button" class="billing-opt active" data-billing="year">年間 <span class="billing-save">お得</span></button>
+          <button type="button" class="billing-opt" data-billing="month">月間</button>
+        </div>
+      </div>
+      <div class="plan-list">
+        <div class="plan-card" data-plan="basic">
+          <div class="plan-name">ベーシック</div>
+          <div class="plan-price"><span class="plan-amount" data-year="300" data-month="368">300</span>円<span class="plan-per">/月</span></div>
+          <ul class="plan-features">
+            <li>ポストの編集</li>
+            <li>長いポスト</li>
+            <li>返信の表示順アップ（小）</li>
+          </ul>
+        </div>
+        <div class="plan-card selected" data-plan="premium">
+          <div class="plan-name">プレミアム</div>
+          <div class="plan-price"><span class="plan-amount" data-year="900" data-month="980">900</span>円<span class="plan-per">/月</span></div>
+          <ul class="plan-features">
+            <li>ベーシックのすべての機能</li>
+            <li>認証バッジ</li>
+            <li>広告の表示が半分に</li>
+            <li>Yアシスタントの回数アップ</li>
+          </ul>
+        </div>
+        <div class="plan-card" data-plan="plus">
+          <div class="plan-name">プレミアムプラス</div>
+          <div class="plan-price"><span class="plan-amount" data-year="1,960" data-month="2,590">1,960</span>円<span class="plan-per">/月</span></div>
+          <ul class="plan-features">
+            <li>プレミアムのすべての機能</li>
+            <li>広告なし</li>
+            <li>返信の表示順アップ（最大）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="premium-footer">
+        <button type="button" class="premium-card-btn premium-buy" id="premium-buy">購読する</button>
+        <div class="premium-msg" id="premium-msg"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ================= 右サイドバー ================= -->
@@ -675,7 +777,7 @@
     <div class="panel premium-card">
       <h3>プレミアムにサブスクライブ</h3>
       <div class="premium-card-body">サブスクライブして新機能を利用しましょう。対象になると、広告収益の分配を受け取れます。</div>
-      <button class="premium-card-btn">購入する</button>
+      <button class="premium-card-btn" type="button" data-go="premium">購入する</button>
     </div>
 
     <div class="panel">
@@ -792,5 +894,6 @@
 </div>
 
 <script src="script.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
