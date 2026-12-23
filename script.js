@@ -40,6 +40,12 @@ document.querySelectorAll(".nav-item[data-view]").forEach((item) => {
   item.addEventListener("click", () => showView(item.dataset.view));
 });
 
+// 「←」ボタンとロゴはホームに戻る
+document.querySelectorAll("[data-back]").forEach((btn) => {
+  btn.addEventListener("click", () => showView(btn.dataset.back));
+});
+document.querySelector(".logo").addEventListener("click", () => showView("home"));
+
 document.getElementById("open-search-view").addEventListener("click", () => {
   showView("search");
   document.getElementById("search-input").focus();
@@ -108,6 +114,7 @@ function buildPost(name, handle, avatarSrc, text) {
         <span class="name">${name}</span>
         <span class="handle">${handle}</span>
         <span class="time">· たった今</span>
+        <button class="post-more" type="button" title="もっと見る"><svg><use href="#i-more"></use></svg></button>
       </div>
       <div class="post-text"></div>
       <div class="post-actions">
@@ -115,6 +122,7 @@ function buildPost(name, handle, avatarSrc, text) {
         <div class="post-action repost"><svg><use href="#i-repost"></use></svg><span class="count">0</span></div>
         <div class="post-action like"><svg><use href="#i-heart"></use></svg><span class="count">0</span></div>
         <div class="post-action view"><svg><use href="#i-chart"></use></svg><span class="count">1</span></div>
+        <div class="post-actions-end"><div class="post-action bookmark"><svg><use href="#i-bookmark"></use></svg></div><div class="post-action share"><svg><use href="#i-share"></use></svg></div></div>
       </div>
       <div class="reply-box">
         <textarea class="reply-textarea" placeholder="返信をポスト"></textarea>
@@ -149,6 +157,12 @@ mainColumn.addEventListener("click", (e) => {
     const count = parseInt(countEl.textContent.replace(/,/g, ""), 10);
     const reposted = repostBtn.classList.toggle("reposted");
     countEl.textContent = (reposted ? count + 1 : count - 1).toLocaleString("ja-JP");
+    return;
+  }
+
+  const bookmarkBtn = e.target.closest(".post-action.bookmark");
+  if (bookmarkBtn) {
+    bookmarkBtn.classList.toggle("bookmarked");
     return;
   }
 
@@ -239,11 +253,13 @@ document.getElementById("edit-profile-save").addEventListener("click", () => {
   closeEditProfile();
 });
 
-/* ---------------- 通知タブ切り替え（見た目のみ） ---------------- */
-document.querySelectorAll(".notif-tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".notif-tab").forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
+/* ---------------- 通知・話題を検索のタブ切り替え（見た目のみ） ---------------- */
+[".notif-tab", ".explore-tab"].forEach((selector) => {
+  document.querySelectorAll(selector).forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(selector).forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+    });
   });
 });
 
