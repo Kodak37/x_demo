@@ -106,9 +106,14 @@ jobs:
             const sha = context.payload.pull_request.head.sha.slice(0, 7);
             // 画像はgh-pagesのコミットから直接読む（URLが固定なのでキャッシュで古い画像も出ない）
             const raw = `https://raw.githubusercontent.com/${owner}/${repo}/${process.env.PAGES_SHA}/pr-preview/pr-${pr}/screenshots/`;
+            const { data: comments } = await github.rest.issues.listComments({ owner, repo, issue_number: pr, per_page: 100 });
+            const mine = comments.find((c) => c.user.type === "Bot" && c.body.includes(marker));
             let body;
             if (context.payload.action === "closed") {
-              body = `${marker}\nPRが閉じられたので、プレビューを削除しました。`;
+              // 触れるプレビューは消すが、スクショはgh-pagesの過去のコミットに残るので、表はそのまま残す
+              const note = context.payload.pull_request.merged ? "マージされたので" : "PRが閉じられたので";
+              if (!mine) return;
+              body = mine.body.replace(/\*\*URL:\*\*.*\n/, `**URL:** ${note}、触れるプレビューは削除しました（スクショは下に残っています）\n`);
             } else {
               const { shots, errors } = JSON.parse(fs.readFileSync("shots.json", "utf8").trim().split("\n").pop());
               const cells = shots.map((f) => `<td align="center"><b>${f.replace(".png", "")}</b><br><a href="${raw}${f}"><img src="${raw}${f}" width="380"></a></td>`);
@@ -125,8 +130,6 @@ jobs:
                 `<table>${rows.join("")}</table>`,
               ].join("\n");
             }
-            const { data: comments } = await github.rest.issues.listComments({ owner, repo, issue_number: pr, per_page: 100 });
-            const mine = comments.find((c) => c.user.type === "Bot" && c.body.includes(marker));
             if (mine) {
               await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
             } else {
