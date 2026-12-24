@@ -431,7 +431,8 @@ button { font-family: inherit; }
 @media (max-width: 1100px) {
   .right-side { display: none; }
 }
-@media (max-width: 1000px) {
+/* 左メニュー275px＋中央600pxが収まらない幅になったら、文字を消してアイコンだけにする */
+@media (max-width: 899px) {
   .sidebar { width: 88px; align-items: center; }
   .sidebar .nav-label, .sidebar .account-chip .names, .sidebar .account-chip .chip-more, .sidebar .post-btn-label { display: none; }
   .post-btn { width: 52px; }
