@@ -438,6 +438,17 @@ button { font-family: inherit; }
   .account-chip { width: auto; }
 }
 
+/* DevToolsを下に開いて高さが低いときは、左メニューを詰めて「プロフィール」まで見えるようにする */
+@media (max-height: 760px) {
+  .logo { width: 44px; height: 44px; }
+  .nav-item { padding: 8px 12px; margin: 2px 0; }
+  .post-btn { margin-top: 8px; height: 44px; }
+  .account-chip { padding: 8px 12px; margin-bottom: 8px; }
+}
+@media (max-height: 520px) {
+  .nav-item { padding: 5px 12px; margin: 1px 0; }
+}
+
 /* ---------- 通知バッジ ---------- */
 .nav-item { position: relative; }
 .notif-badge {
