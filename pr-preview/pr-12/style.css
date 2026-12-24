@@ -1022,6 +1022,8 @@ button { font-family: inherit; }
 /* スマホ幅：ホームの「ポストする」ボタンと投稿のボタン列を画面内に収める */
 @media (max-width: 699px) {
   .quick-compose-tools { min-width: 0; overflow: hidden; }
+  .quick-compose-tools svg { flex-shrink: 0; }
   .quick-compose-btn { flex-shrink: 0; white-space: nowrap; padding: 0 12px; }
   .post-actions { margin-right: 0; }
+  .post-action { padding: 4px; gap: 3px; }
 }
