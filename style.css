@@ -448,6 +448,7 @@ button { font-family: inherit; }
 
 /* DevToolsを下に開いて高さが低いときは、左メニューを詰めて「プロフィール」まで見えるようにする */
 @media (max-height: 760px) {
+  .sidebar > * { flex-shrink: 0; } /* 入りきらなくてもロゴやボタンを潰さない */
   .logo { width: 44px; height: 44px; }
   .nav-item { padding: 8px 12px; margin: 2px 0; }
   .post-btn { margin-top: 8px; height: 44px; }
