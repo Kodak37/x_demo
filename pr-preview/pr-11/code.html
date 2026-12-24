@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>コード置き場</title>
+<style>
+  body { font-family: "Hiragino Sans", "Meiryo", sans-serif; background: #f5f8fa; color: #0f1419; margin: 0; padding: 32px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  p.lead { margin: 0 0 24px; color: #536471; }
+  .card { background: #fff; border: 1px solid #cfd9de; border-radius: 16px; padding: 20px 24px; margin-bottom: 24px; max-width: 900px; }
+  .card h2 { font-size: 22px; margin: 0 0 12px; }
+  pre { background: #0f1419; color: #e7e9ea; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 16px; line-height: 1.5; margin: 0 0 12px; }
+  button { font-size: 20px; font-weight: bold; padding: 10px 28px; border: none; border-radius: 999px; background: #1d9bf0; color: #fff; cursor: pointer; }
+  button:hover { background: #1a8cd8; }
+  .done { margin-left: 12px; font-size: 18px; color: #00ba7c; font-weight: bold; visibility: hidden; }
+  .done.show { visibility: visible; }
+</style>
+</head>
+<body>
+  <h1>コード置き場</h1>
+  <p class="lead">「コピー」を押して、「Y」タブのコンソールに Ctrl + V で貼り付けて Enter。</p>
+
+  <div class="card">
+    <h2>① フォロワー自動増加</h2>
+<pre id="code1">const f = document.getElementById("followers-count")
+f.textContent = 1000
+setInterval(() => f.textContent = Number(f.textContent) + 1, 10)</pre>
+    <button data-target="code1">コピー</button><span class="done">コピーしました！</span>
+  </div>
+
+  <div class="card">
+    <h2>② おまけ：画面をド派手にしよう</h2>
+<pre id="code2">const emoji = "🦍";   // ← 好きな絵文字に変えてみよう
+const speed = 5;      // ← 落ちる速さ（1〜10）
+const s = document.createElement("style");
+s.textContent = "@keyframes rainbow{to{filter:hue-rotate(360deg)}} @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}";
+document.head.append(s);
+document.querySelector(".layout").style.animation = "rainbow 2s linear infinite";
+setInterval(() => {
+  const e = document.createElement("div");
+  e.textContent = emoji;
+  e.style.cssText = `position:fixed;top:-60px;left:${Math.random() * 100}vw;font-size:40px;z-index:9999;pointer-events:none;animation:fall ${11 - speed}s linear forwards`;
+  document.body.append(e);
+  setTimeout(() => e.remove(), (11 - speed) * 1000);
+}, 300);</pre>
+    <button data-target="code2">コピー</button><span class="done">コピーしました！</span>
+  </div>
+
+<script>
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.append(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  document.querySelectorAll("button[data-target]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = document.getElementById(btn.dataset.target).textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        fallbackCopy(text);
+      }
+      const done = btn.nextElementSibling;
+      done.classList.add("show");
+      setTimeout(() => done.classList.remove("show"), 2000);
+    });
+  });
+</script>
+</body>
+</html>
