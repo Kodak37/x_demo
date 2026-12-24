@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<title>Y ( 旧なんとか )</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='bold' fill='%23fff' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= アイコン用SVGスプライト =================
+     アイコン: Lucide (https://lucide.dev) ISC License — Feather Iconsのフォーク。
+     認証バッジ(i-verified)のみ実際のX仕様に合わせた独自パス。 -->
+<svg style="display:none" aria-hidden="true">
+<defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+  <symbol id="i-repost" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-poll" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="7" y="13" width="9" height="4" rx="1"/><rect x="7" y="5" width="12" height="4" rx="1"/></symbol>
+  <symbol id="i-emoji" viewBox="0 0 24 24"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></symbol>
+  <symbol id="i-schedule" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><path fill="#1d9bf0" stroke="none" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-gif" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 10H8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2v-2H9"/><path d="M13 10v4"/><path d="M17 14v-4h2"/><path d="M17 12h1.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+</defs>
+</svg>
+
+<div class="layout">
+
+  <!-- ================= 左サイドバー ================= -->
+  <nav class="sidebar">
+    <div class="logo" title="Y（架空のSNS・授業用デモ）">𝕐</div>
+
+    <div class="nav-item active" data-view="home" title="ホーム"><svg class="nav-icon"><use href="#i-home"></use></svg><span class="nav-label">ホーム</span></div>
+    <div class="nav-item" data-view="search" title="話題を検索"><svg class="nav-icon"><use href="#i-search"></use></svg><span class="nav-label">話題を検索</span></div>
+    <div class="nav-item" data-view="notifications" title="通知"><svg class="nav-icon"><use href="#i-bell"></use></svg><span class="nav-label">通知</span><span class="notif-badge" id="notif-badge">3</span></div>
+    <div class="nav-item" data-view="messages" title="メッセージ"><svg class="nav-icon"><use href="#i-mail"></use></svg><span class="nav-label">メッセージ</span></div>
+    <div class="nav-item" data-view="assistant" title="Yアシスタント"><svg class="nav-icon"><use href="#i-sparkle"></use></svg><span class="nav-label">Yアシスタント</span></div>
+    <div class="nav-item" data-view="bookmarks" title="ブックマーク"><svg class="nav-icon"><use href="#i-bookmark"></use></svg><span class="nav-label">ブックマーク</span></div>
+    <div class="nav-item" data-view="communities" title="コミュニティ"><svg class="nav-icon"><use href="#i-users"></use></svg><span class="nav-label">コミュニティ</span></div>
+    <div class="nav-item" data-view="premium" title="プレミアム"><svg class="nav-icon"><use href="#i-star"></use></svg><span class="nav-label">プレミアム</span></div>
+    <div class="nav-item" data-view="profile" title="プロフィール"><svg class="nav-icon"><use href="#i-user"></use></svg><span class="nav-label">プロフィール</span></div>
+    <div class="nav-item" id="more-menu-btn" title="もっと見る"><svg class="nav-icon"><use href="#i-more"></use></svg><span class="nav-label">もっと見る</span></div>
+    <div class="more-menu" id="more-menu" hidden>
+      <button type="button" class="more-menu-item" data-go="edit-profile"><svg><use href="#i-user"></use></svg>プロフィールを編集</button>
+      <button type="button" class="more-menu-item" data-go="bookmarks"><svg><use href="#i-bookmark"></use></svg>ブックマーク</button>
+      <button type="button" class="more-menu-item" data-go="communities"><svg><use href="#i-users"></use></svg>コミュニティ</button>
+      <button type="button" class="more-menu-item" data-go="premium"><svg><use href="#i-star"></use></svg>プレミアム</button>
+      <button type="button" class="more-menu-item" data-go="about"><svg><use href="#i-settings"></use></svg>このサイトについて</button>
+    </div>
+
+    <button class="post-btn" id="open-compose"><span class="post-btn-label">ポストする</span></button>
+
+
+    <div class="account-chip">
+      <img id="chip-avatar" src="images/avatar-default.svg" alt="自分のアイコン">
+      <div class="names">
+        <div class="display-name"><span id="chip-name-text">山田 太郎</span><svg class="verified-badge sm"><use href="#i-verified"></use></svg></div>
+        <div class="handle">@yamada_taro</div>
+      </div>
+      <svg class="chip-more"><use href="#i-more"></use></svg>
+    </div>
+  </nav>
+
+  <!-- ================= センターカラム ================= -->
+  <main class="main">
+
+    <!-- ---------------- ホーム ビュー（みんなの投稿が流れるタイムライン） ---------------- -->
+    <section class="view" id="view-home">
+      <div class="home-tabs sticky-tabs">
+        <div class="home-tab active">おすすめ</div>
+        <div class="home-tab">フォロー中</div>
+      </div>
+
+      <div class="quick-compose" id="quick-compose">
+        <img id="quick-compose-avatar" src="images/avatar-default.svg" alt="自分のアイコン">
+        <div class="quick-compose-main">
+          <div class="fake-input">いまどうしてる？</div>
+          <div class="quick-compose-bar">
+            <div class="quick-compose-tools">
+              <svg><use href="#i-image"></use></svg><svg><use href="#i-gif"></use></svg><svg><use href="#i-poll"></use></svg><svg><use href="#i-emoji"></use></svg><svg><use href="#i-schedule"></use></svg><svg><use href="#i-map-pin"></use></svg>
+            </div>
+            <button class="quick-compose-btn" type="button">ポストする</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="timeline">
+        <!-- ---- 投稿1 ---- -->
+        <article class="post" data-post-id="p1">
+          <img class="avatar user-link" data-user="me" src="images/avatar-default.svg" alt="山田太郎のアイコン">
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="name user-link" data-user="me">山田 太郎</span><svg class="verified-badge"><use href="#i-verified"></use></svg>
+              <span class="handle">@yamada_taro</span>
+              <span class="time" title="午後3:42 · 2026年9月4日">· 3時間</span>
+              <button class="post-more" type="button" title="もっと見る"><svg><use href="#i-more"></use></svg></button>
+            </div>
+            <div class="post-text">今日の所持金、なんと <b>1,200円</b> でした。節約がんばる💪</div>
+            <div class="post-actions">
+              <div class="post-action reply"><svg><use href="#i-comment"></use></svg><span class="count">12</span></div>
+              <div class="post-action repost"><svg><use href="#i-repost"></use></svg><span class="count">4</span></div>
+              <div class="post-action like"><svg><use href="#i-heart"></use></svg><span class="count">58</span></div>
+              <div class="post-action view"><svg><use href="#i-chart"></use></svg><span class="count">2,401</span></div>
+              <div class="post-actions-end"><div class="post-action bookmark"><svg><use href="#i-bookmark"></use></svg></div><div class="post-action share"><svg><use href="#i-share"></use></svg></div></div>
+            </div>
+            <div class="reply-box">
+              <textarea class="reply-textarea" placeholder="返信をポスト"></textarea>
+              <button class="reply-submit-btn">返信する</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---- 投稿2 ---- -->
+        <article class="post" data-post-id="p2">
+          <img class="avatar user-link" data-user="me" src="images/avatar-default.svg" alt="山田太郎のアイコン">
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="name user-link" data-user="me">山田 太郎</span><svg class="verified-badge"><use href="#i-verified"></use></svg>
+              <span class="handle">@yamada_taro</span>
+              <span class="time" title="午後1:05 · 2026年9月3日">· 昨日</span>
+              <button class="post-more" type="button" title="もっと見る"><svg><use href="#i-more"></use></svg></button>
+            </div>
+            <div class="post-text">プロコン部で文化祭用のWebアプリが完成した！みんな見に来てね🎉</div>
+            <div class="post-actions">
+              <div class="post-action reply"><svg><use href="#i-comment"></use></svg><span class="count">3</span></div>
+              <div class="post-action repost"><svg><use href="#i-repost"></use></svg><span class="count">9</span></div>
+              <div class="post-action like"><svg><use href="#i-heart"></use></svg><span class="count">41</span></div>
+              <div class="post-action view"><svg><use href="#i-chart"></use></svg><span class="count">980</span></div>
+              <div class="post-actions-end"><div class="post-action bookmark"><svg><use href="#i-bookmark"></use></svg></div><div class="post-action share"><svg><use href="#i-share"></use></svg></div></div>
+            </div>
+            <div class="reply-box">
+              <textarea class="reply-textarea" placeholder="返信をポスト"></textarea>
+              <button class="reply-submit-btn">返信する</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---- 投稿3（他ユーザー） ---- -->
+        <article class="post" data-post-id="p3">
+          <img class="avatar user-link" data-user="hanako" src="images/avatar-user2.svg" alt="鈴木花子のアイコン">
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="name user-link" data-user="hanako">鈴木 花子</span>
+              <span class="handle">@hanako_suzu</span>
+              <span class="time" title="午前9:20 · 2026年9月2日">· 2日</span>
+              <button class="post-more" type="button" title="もっと見る"><svg><use href="#i-more"></use></svg></button>
+            </div>
+            <div class="post-text">オープンキャンパス楽しみ！体験授業でなんちゃってハッキングやるらしい👀</div>
+            <div class="post-actions">
+              <div class="post-action reply"><svg><use href="#i-comment"></use></svg><span class="count">7</span></div>
+              <div class="post-action repost"><svg><use href="#i-repost"></use></svg><span class="count">2</span></div>
+              <div class="post-action like"><svg><use href="#i-heart"></use></svg><span class="count">23</span></div>
+              <div class="post-action view"><svg><use href="#i-chart"></use></svg><span class="count">512</span></div>
+              <div class="post-actions-end"><div class="post-action bookmark"><svg><use href="#i-bookmark"></use></svg></div><div class="post-action share"><svg><use href="#i-share"></use></svg></div></div>
+            </div>
+            <div class="reply-box">
+              <textarea class="reply-textarea" placeholder="返信をポスト"></textarea>
+              <button class="reply-submit-btn">返信する</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---- 投稿4（他ユーザー・画像付き） ---- -->
+        <article class="post" data-post-id="p4">
+          <img class="avatar user-link" data-user="jiro" src="images/avatar-user3.svg" alt="佐藤次郎のアイコン">
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="name user-link" data-user="jiro">佐藤 次郎</span>
+              <span class="handle">@jiro_sato</span>
+              <span class="time" title="午後6:11 · 2026年9月1日">· 3日</span>
+              <button class="post-more" type="button" title="もっと見る"><svg><use href="#i-more"></use></svg></button>
+            </div>
+            <div class="post-text">DevTools使うと画面の見た目って簡単に書き換えられるんだね、面白い。</div>
+            <img class="post-image" src="images/post-devtools.svg" alt="DevToolsでプロフィール名を書き換えているスクリーンショット">
+            <div class="post-actions">
+              <div class="post-action reply"><svg><use href="#i-comment"></use></svg><span class="count">5</span></div>
+              <div class="post-action repost"><svg><use href="#i-repost"></use></svg><span class="count">1</span></div>
+              <div class="post-action like"><svg><use href="#i-heart"></use></svg><span class="count">17</span></div>
+              <div class="post-action view"><svg><use href="#i-chart"></use></svg><span class="count">309</span></div>
+              <div class="post-actions-end"><div class="post-action bookmark bookmarked"><svg><use href="#i-bookmark"></use></svg></div><div class="post-action share"><svg><use href="#i-share"></use></svg></div></div>
+            </div>
+            <div class="reply-box">
+              <textarea class="reply-textarea" placeholder="返信をポスト"></textarea>
+              <button class="reply-submit-btn">返信する</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------------- プロフィール ビュー（自分のページ） ---------------- -->
+    <section class="view" id="view-profile" style="display:none;">
+      <div class="top-header with-back">
+        <button class="header-back" type="button" data-back="home" title="戻る"><svg><use href="#i-arrow-left"></use></svg></button>
+        <div class="top-header-texts">
+          <div class="top-header-title"><span id="top-name-text">山田 太郎</span><svg class="verified-badge"><use href="#i-verified"></use></svg></div>
+          <div class="top-header-sub">2件のポスト</div>
+        </div>
+      </div>
+
+      <img class="profile-cover" src="images/cover-default.svg" alt="カバー画像">
+
+      <div class="profile-header">
+        <button class="edit-profile-btn" id="open-edit-profile">プロフィールを編集</button>
+
+        <div class="profile-avatar-wrap">
+          <img id="my-avatar" src="images/avatar-default.svg" alt="プロフィールアイコン" width="133" height="133">
+        </div>
+
+        <div class="profile-name" id="my-name"><span id="my-name-text">山田 太郎</span><svg class="verified-badge"><use href="#i-verified"></use></svg></div>
+        <div class="profile-handle">@yamada_taro</div>
+
+        <div class="profile-bio" id="my-bio">
+          プロコン部 部長／高校生／ポテトサラダとコードが好き🥔💻<br>
+          文化祭ではWebアプリを展示しました！
+        </div>
+
+        <div class="profile-meta">
+          <span class="profile-meta-item"><svg><use href="#i-map-pin"></use></svg>どこかの高校</span>
+          <span class="profile-meta-item"><svg><use href="#i-calendar"></use></svg>2024年4月からYを利用しています</span>
+        </div>
+
+        <div class="profile-stats">
+          <span><b id="following-count">128</b> フォロー中</span>
+          <span><b id="followers-count">312</b> フォロワー</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active"><span>ポスト</span></div>
+        <div class="tab"><span>返信</span></div>
+        <div class="tab"><span>ハイライト</span></div>
+        <div class="tab"><span>記事</span></div>
+        <div class="tab"><span>メディア</span></div>
+        <div class="tab"><span>いいね</span></div>
+      </div>
+
+      <div id="profile-posts">
+        <!-- ---- 自分の投稿1 ---- -->
+        <article class="post" data-post-id="m1">
+          <img class="avatar user-link" data-user="me" src="images/avatar-default.svg" alt="山田太郎のアイコン">
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="name user-link" data-user="me">山田 太郎</span><svg class="verified-badge"><use href="#i-verified"></use></svg>
+              <span class="handle">@yamada_taro</span>
+              <span class="time" title="午後3:42 · 2026年9月4日">· 3時間</span>
+              <button class="post-more" type="button" title="もっと見る"><svg><use href="#i-more"></use></svg></button>
+            </div>
+            <div class="post-text">今日の所持金、なんと <b>1,200円</b> でした。節約がんばる💪</div>
+            <div class="post-actions">
+              <div class="post-action reply"><svg><use href="#i-comment"></use></svg><span class="count">12</span></div>
+              <div class="post-action repost"><svg><use href="#i-repost"></use></svg><span class="count">4</span></div>
+              <div class="post-action like"><svg><use href="#i-heart"></use></svg><span class="count">58</span></div>
+              <div class="post-action view"><svg><use href="#i-chart"></use></svg><span class="count">2,401</span></div>
+              <div class="post-actions-end"><div class="post-action bookmark"><svg><use href="#i-bookmark"></use></svg></div><div class="post-action share"><svg><use href="#i-share"></use></svg></div></div>
+            </div>
+            <div class="reply-box">
+              <textarea class="reply-textarea" placeholder="返信をポスト"></textarea>
+              <button class="reply-submit-btn">返信する</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---- 自分の投稿2 ---- -->
+        <article class="post" data-post-id="m2">
+          <img class="avatar user-link" data-user="me" src="images/avatar-default.svg" alt="山田太郎のアイコン">
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="name user-link" data-user="me">山田 太郎</span><svg class="verified-badge"><use href="#i-verified"></use></svg>
+              <span class="handle">@yamada_taro</span>
+              <span class="time" title="午後1:05 · 2026年9月3日">· 昨日</span>
+              <button class="post-more" type="button" title="もっと見る"><svg><use href="#i-more"></use></svg></button>
+            </div>
+            <div class="post-text">プロコン部で文化祭用のWebアプリが完成した！みんな見に来てね🎉</div>
+            <div class="post-actions">
+              <div class="post-action reply"><svg><use href="#i-comment"></use></svg><span class="count">3</span></div>
+              <div class="post-action repost"><svg><use href="#i-repost"></use></svg><span class="count">9</span></div>
+              <div class="post-action like"><svg><use href="#i-heart"></use></svg><span class="count">41</span></div>
+              <div class="post-action view"><svg><use href="#i-chart"></use></svg><span class="count">980</span></div>
+              <div class="post-actions-end"><div class="post-action bookmark"><svg><use href="#i-bookmark"></use></svg></div><div class="post-action share"><svg><use href="#i-share"></use></svg></div></div>
+            </div>
+            <div class="reply-box">
+              <textarea class="reply-textarea" placeholder="返信をポスト"></textarea>
+              <button class="reply-submit-btn">返信する</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------------- 検索ビュー（話題を検索） ---------------- -->
+    <section class="view" id="view-search" style="display:none;">
+      <div class="sticky-head">
+        <div class="search-head">
+          <div class="search-input-wrap">
+            <svg class="search-input-icon"><use href="#i-search"></use></svg>
+            <input type="text" class="search-input-main" id="search-input" placeholder="検索">
+          </div>
+          <svg class="header-settings-icon"><use href="#i-settings"></use></svg>
+        </div>
+        <div class="explore-tabs">
+          <div class="explore-tab active"><span>おすすめ</span></div>
+          <div class="explore-tab"><span>トレンド</span></div>
+          <div class="explore-tab"><span>ニュース</span></div>
+          <div class="explore-tab"><span>スポーツ</span></div>
+          <div class="explore-tab"><span>エンタメ</span></div>
+        </div>
+      </div>
+
+      <div class="explore-section">
+        <h2 class="section-title">トレンド</h2>
+        <div class="trend-item">
+          <div class="trend-texts">
+            <div class="sub">プログラミング · トレンド</div>
+            <div class="bold">#なんちゃってハッキング</div>
+            <div class="sub">1,204件のポスト</div>
+          </div>
+          <button class="trend-more" type="button"><svg><use href="#i-more"></use></svg></button>
+        </div>
+        <div class="trend-item">
+          <div class="trend-texts">
+            <div class="sub">学校 · トレンド</div>
+            <div class="bold">#オープンキャンパス</div>
+            <div class="sub">856件のポスト</div>
+          </div>
+          <button class="trend-more" type="button"><svg><use href="#i-more"></use></svg></button>
+        </div>
+        <div class="trend-item">
+          <div class="trend-texts">
+            <div class="sub">部活動 · トレンド</div>
+            <div class="bold">#プロコン部</div>
+            <div class="sub">312件のポスト</div>
+          </div>
+          <button class="trend-more" type="button"><svg><use href="#i-more"></use></svg></button>
+        </div>
+        <div class="trend-item">
+          <div class="trend-texts">
+            <div class="sub">テクノロジー · トレンド</div>
+            <div class="bold">#DevTools</div>
+            <div class="sub">98件のポスト</div>
+          </div>
+          <button class="trend-more" type="button"><svg><use href="#i-more"></use></svg></button>
+        </div>
+      </div>
+
+      <div class="explore-section">
+        <h2 class="section-title">おすすめユーザー</h2>
+        <div class="follow-row user-link" data-user="hanako">
+          <img src="images/avatar-user2.svg" alt="">
+          <div class="info">
+            <div class="bold">鈴木 花子</div>
+            <div class="sub">@hanako_suzu</div>
+          </div>
+          <button class="follow-btn" type="button">フォロー</button>
+        </div>
+        <div class="follow-row user-link" data-user="jiro">
+          <img src="images/avatar-user3.svg" alt="">
+          <div class="info">
+            <div class="bold">佐藤 次郎</div>
+            <div class="sub">@jiro_sato</div>
+          </div>
+          <button class="follow-btn" type="button">フォロー</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 通知ビュー ---------------- -->
+    <section class="view" id="view-notifications" style="display:none;">
+      <div class="top-header">
+        <span>通知</span>
+        <svg class="header-settings-icon"><use href="#i-settings"></use></svg>
+      </div>
+      <div class="notif-tabs">
+        <div class="notif-tab active"><span>すべて</span></div>
+        <div class="notif-tab"><span>認証済み</span></div>
+        <div class="notif-tab"><span>メンション</span></div>
+      </div>
+
+      <div class="notif-list">
+        <div class="notif-item">
+          <div class="notif-icon like"><svg><use href="#i-heart"></use></svg></div>
+          <div class="notif-body">
+            <img class="notif-avatar user-link" data-user="hanako" src="images/avatar-user2.svg" alt="">
+            <div class="notif-text"><b>鈴木 花子</b>さんがあなたのポストをいいねしました</div>
+            <div class="notif-quote">今日の所持金、なんと 1,200円 でした。節約がんばる💪</div>
+          </div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon repost"><svg><use href="#i-repost"></use></svg></div>
+          <div class="notif-body">
+            <img class="notif-avatar user-link" data-user="jiro" src="images/avatar-user3.svg" alt="">
+            <div class="notif-text"><b>佐藤 次郎</b>さんがあなたのポストをリポストしました</div>
+            <div class="notif-quote">プロコン部で文化祭用のWebアプリが完成した！みんな見に来てね🎉</div>
+          </div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon follow"><svg><use href="#i-user"></use></svg></div>
+          <div class="notif-body">
+            <img class="notif-avatar user-link" data-user="hanako" src="images/avatar-user2.svg" alt="">
+            <div class="notif-text"><b>鈴木 花子</b>さんにフォローされました</div>
+          </div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon like"><svg><use href="#i-heart"></use></svg></div>
+          <div class="notif-body">
+            <img class="notif-avatar user-link" data-user="jiro" src="images/avatar-user3.svg" alt="">
+            <div class="notif-text"><b>佐藤 次郎</b>さんがあなたのポストをいいねしました</div>
+            <div class="notif-quote">プロコン部で文化祭用のWebアプリが完成した！みんな見に来てね🎉</div>
+          </div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon mention"><svg><use href="#i-comment"></use></svg></div>
+          <div class="notif-body">
+            <img class="notif-avatar user-link" data-user="hanako" src="images/avatar-user2.svg" alt="">
+            <div class="notif-text"><b>鈴木 花子</b>さんがあなたに返信しました</div>
+            <div class="notif-quote">楽しみすぎる！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- メッセージ ビュー（DM。送信はその場だけ反映） ---------------- -->
+    <section class="view view-wide" id="view-messages" style="display:none;">
+      <div class="dm-layout">
+        <div class="dm-list">
+          <div class="top-header">
+            <span>メッセージ</span>
+            <svg class="header-settings-icon"><use href="#i-settings"></use></svg>
+          </div>
+          <div class="dm-search"><svg class="search-input-icon"><use href="#i-search"></use></svg>ダイレクトメッセージを検索</div>
+
+          <div class="dm-thread-item active" data-thread="hanako">
+            <img class="dm-avatar" src="images/avatar-user2.svg" alt="鈴木花子のアイコン">
+            <div class="dm-thread-texts">
+              <div class="dm-thread-top"><span class="dm-name">鈴木 花子</span><span class="dm-sub">@hanako_suzu · 2時間</span></div>
+              <div class="dm-preview">絶対スクショ撮る笑</div>
+            </div>
+          </div>
+          <div class="dm-thread-item" data-thread="jiro">
+            <img class="dm-avatar" src="images/avatar-user3.svg" alt="佐藤次郎のアイコン">
+            <div class="dm-thread-texts">
+              <div class="dm-thread-top"><span class="dm-name">佐藤 次郎</span><span class="dm-sub">@jiro_sato · 5時間</span></div>
+              <div class="dm-preview">DevToolsの開き方もう一回教えて！</div>
+            </div>
+          </div>
+          <div class="dm-thread-item" data-thread="prokon">
+            <span class="dm-avatar initial-avatar" style="background:#7856ff;">プ</span>
+            <div class="dm-thread-texts">
+              <div class="dm-thread-top"><span class="dm-name">プロコン部</span><span class="dm-sub">3人 · 昨日</span></div>
+              <div class="dm-preview">あなた: 文化祭おつかれさまでした！</div>
+            </div>
+          </div>
+          <div class="dm-thread-item" data-thread="gorilla">
+            <img class="dm-avatar" src="images/avatar-gorilla.svg" alt="ゴリラのアイコン">
+            <div class="dm-thread-texts">
+              <div class="dm-thread-top"><span class="dm-name">ゴリラ</span><span class="dm-sub">@gorilla_uho · 12月20日</span></div>
+              <div class="dm-preview">ウホ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dm-room">
+          <!-- 会話1: 鈴木花子 -->
+          <div class="dm-conversation" data-thread="hanako">
+            <div class="dm-room-header"><img src="images/avatar-user2.svg" alt=""><span class="dm-room-name">鈴木 花子</span></div>
+            <div class="dm-messages">
+              <div class="dm-intro open-user" data-user="hanako">
+                <img src="images/avatar-user2.svg" alt="">
+                <div class="dm-intro-name">鈴木 花子</div>
+                <div class="dm-sub">@hanako_suzu</div>
+                <div class="dm-sub">2025年1月からYを利用しています · <span class="dm-followers">1,024</span> フォロワー</div>
+              </div>
+              <div class="dm-day">今日</div>
+              <div class="dm-msg them"><div class="dm-bubble">やっほー！明日のオープンキャンパス、何時集合だっけ？</div><div class="dm-time">午後2:10</div></div>
+              <div class="dm-msg me"><div class="dm-bubble">9時半に正門前だよ</div><div class="dm-time">午後2:12</div></div>
+              <div class="dm-msg them"><div class="dm-bubble">りょ！体験授業のなんちゃってハッキング楽しみ</div><div class="dm-time">午後2:13</div></div>
+              <div class="dm-msg me"><div class="dm-bubble">画面の数字を書き換えるやつだよね。フォロワー100万人にしてみる</div><div class="dm-time">午後2:15</div></div>
+              <div class="dm-msg them"><div class="dm-bubble">絶対スクショ撮る笑</div><div class="dm-time">午後2:16</div></div>
+            </div>
+          </div>
+          <!-- 会話2: 佐藤次郎 -->
+          <div class="dm-conversation" data-thread="jiro" style="display:none;">
+            <div class="dm-room-header"><img src="images/avatar-user3.svg" alt=""><span class="dm-room-name">佐藤 次郎</span></div>
+            <div class="dm-messages">
+              <div class="dm-intro open-user" data-user="jiro">
+                <img src="images/avatar-user3.svg" alt="">
+                <div class="dm-intro-name">佐藤 次郎</div>
+                <div class="dm-sub">@jiro_sato</div>
+                <div class="dm-sub">2024年9月からYを利用しています · <span class="dm-followers">487</span> フォロワー</div>
+              </div>
+              <div class="dm-day">今日</div>
+              <div class="dm-msg them"><div class="dm-bubble">DevToolsの開き方もう一回教えて！</div><div class="dm-time">午前11:02</div></div>
+            </div>
+          </div>
+          <!-- 会話3: プロコン部（グループ） -->
+          <div class="dm-conversation" data-thread="prokon" style="display:none;">
+            <div class="dm-room-header"><span class="initial-avatar" style="background:#7856ff;">プ</span><span class="dm-room-name">プロコン部</span></div>
+            <div class="dm-messages">
+              <div class="dm-day">昨日</div>
+              <div class="dm-msg them"><div class="dm-sender">鈴木 花子</div><div class="dm-bubble">展示の片付け終わったよ〜</div><div class="dm-time">午後5:40</div></div>
+              <div class="dm-msg them"><div class="dm-sender">佐藤 次郎</div><div class="dm-bubble">おつかれ！来年も何か作ろう</div><div class="dm-time">午後5:42</div></div>
+              <div class="dm-msg me"><div class="dm-bubble">文化祭おつかれさまでした！</div><div class="dm-time">午後5:45</div></div>
+            </div>
+          </div>
+          <!-- 会話4: ゴリラ -->
+          <div class="dm-conversation" data-thread="gorilla" style="display:none;">
+            <div class="dm-room-header"><img src="images/avatar-gorilla.svg" alt=""><span class="dm-room-name">ゴリラ</span></div>
+            <div class="dm-messages">
+              <div class="dm-day">12月20日</div>
+              <div class="dm-msg them"><div class="dm-bubble">ウホ</div><div class="dm-time">午後8:00</div></div>
+            </div>
+          </div>
+
+          <form class="dm-composer" id="dm-composer">
+            <button class="dm-tool" type="button" title="画像"><svg><use href="#i-image"></use></svg></button>
+            <button class="dm-tool" type="button" title="絵文字"><svg><use href="#i-emoji"></use></svg></button>
+            <input type="text" id="dm-input" placeholder="新しいメッセージを作成" autocomplete="off" maxlength="500">
+            <button class="dm-tool dm-send" type="submit" title="送信"><svg><use href="#i-send"></use></svg></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- ポスト詳細 ビュー（タイムラインの投稿を押すと開く） ---------------- -->
+    <section class="view" id="view-post" style="display:none;">
+      <div class="top-header with-back">
+        <button class="header-back" type="button" id="post-detail-back" title="戻る"><svg><use href="#i-arrow-left"></use></svg></button>
+        <div class="top-header-texts"><div class="top-header-title">ポスト</div></div>
+      </div>
+      <article class="post-detail" id="post-detail">
+        <div class="post-detail-head">
+          <img class="avatar" id="detail-avatar" src="images/avatar-default.svg" alt="">
+          <div class="post-detail-names">
+            <div class="name" id="detail-name">山田 太郎</div>
+            <div class="handle" id="detail-handle">@yamada_taro</div>
+          </div>
+          <button class="post-more" type="button" title="もっと見る"><svg><use href="#i-more"></use></svg></button>
+        </div>
+        <div class="post-detail-text" id="detail-text"></div>
+        <div class="post-detail-image" id="detail-image"></div>
+        <div class="post-detail-time"><span id="detail-time">午後3:42 · 2026年9月4日</span> · <b id="detail-views">2,401</b> 件の表示</div>
+        <div class="post-detail-stats">
+          <span><b id="detail-reposts">4</b> 件のリポスト</span>
+          <span><b id="detail-replies">12</b> 件の返信</span>
+          <span><b id="detail-likes">58</b> 件のいいね</span>
+        </div>
+        <div class="post-detail-actions">
+          <div class="post-action reply" data-proxy="reply"><svg><use href="#i-comment"></use></svg></div>
+          <div class="post-action repost" data-proxy="repost"><svg><use href="#i-repost"></use></svg></div>
+          <div class="post-action like" data-proxy="like"><svg><use href="#i-heart"></use></svg></div>
+          <div class="post-action bookmark" data-proxy="bookmark"><svg><use href="#i-bookmark"></use></svg></div>
+          <div class="post-action share"><svg><use href="#i-share"></use></svg></div>
+        </div>
+      </article>
+      <form class="detail-reply" id="detail-reply-form">
+        <img class="avatar" id="detail-reply-avatar" src="images/avatar-default.svg" alt="自分のアイコン">
+        <input type="text" id="detail-reply-input" placeholder="返信をポスト" autocomplete="off" maxlength="280">
+        <button class="quick-compose-btn" id="detail-reply-btn" type="submit" disabled>返信</button>
+      </form>
+      <div id="detail-replies-list"></div>
+    </section>
+
+    <!-- ---------------- ブックマーク ビュー（投稿のブックマークボタンと連動） ---------------- -->
+    <section class="view" id="view-bookmarks" style="display:none;">
+      <div class="top-header with-back">
+        <button class="header-back" type="button" data-back="home" title="戻る"><svg><use href="#i-arrow-left"></use></svg></button>
+        <div class="top-header-texts">
+          <div class="top-header-title">ブックマーク</div>
+          <div class="top-header-sub">@yamada_taro</div>
+        </div>
+      </div>
+      <div class="dm-search bookmark-search"><svg class="search-input-icon"><use href="#i-search"></use></svg>ブックマークを検索</div>
+      <div id="bookmark-list"></div>
+      <div class="empty-state" id="bookmark-empty">
+        <div class="empty-title">ブックマークはまだありません</div>
+        <div class="empty-body">ポストの下のブックマークボタンを押すと、ここに表示されます。自分にしか見えません。</div>
+      </div>
+    </section>
+
+    <!-- ---------------- Yアシスタント ビュー（決まった答えだけ返す授業用デモ） ---------------- -->
+    <section class="view view-wide" id="view-assistant" style="display:none;">
+      <div class="top-header">
+        <span>Yアシスタント</span>
+        <span class="assistant-note">授業用デモ：決まった答えだけ返します</span>
+      </div>
+      <div class="assistant-wrap">
+        <div class="assistant-log" id="assistant-log">
+          <div class="assistant-hello">
+            <div class="assistant-logo"><svg><use href="#i-sparkle"></use></svg></div>
+            <div class="assistant-hello-title">何でも聞いてください</div>
+          </div>
+        </div>
+        <div class="assistant-chips" id="assistant-chips">
+          <button type="button" class="assistant-chip">フォロワーを増やすには？</button>
+          <button type="button" class="assistant-chip">DevToolsって何？</button>
+          <button type="button" class="assistant-chip">今日のトレンドを教えて</button>
+          <button type="button" class="assistant-chip">画面のスクショは信用できる？</button>
+        </div>
+        <form class="assistant-input" id="assistant-form">
+          <input type="text" id="assistant-input" placeholder="Yアシスタントに質問する" autocomplete="off" maxlength="200">
+          <button type="submit" class="assistant-send" title="送信"><svg><use href="#i-arrow-up"></use></svg></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ---------------- 他の人のプロフィール ビュー（名前やアイコンを押すと開く） ---------------- -->
+    <section class="view" id="view-user" style="display:none;">
+      <div class="top-header with-back">
+        <button class="header-back" type="button" id="user-back" title="戻る"><svg><use href="#i-arrow-left"></use></svg></button>
+        <div class="top-header-texts">
+          <div class="top-header-title" id="user-top-name">鈴木 花子</div>
+          <div class="top-header-sub"><span id="user-post-count">86</span>件のポスト</div>
+        </div>
+      </div>
+      <div class="profile-cover user-cover" id="user-cover"></div>
+      <div class="profile-header">
+        <div class="user-actions">
+          <button class="icon-btn" type="button" title="もっと見る"><svg><use href="#i-more"></use></svg></button>
+          <button class="icon-btn" type="button" id="user-dm-btn" title="メッセージ"><svg><use href="#i-mail"></use></svg></button>
+          <button class="follow-btn user-follow-btn" type="button" id="user-follow-btn">フォロー</button>
+        </div>
+        <div class="profile-avatar-wrap">
+          <img id="user-avatar" src="images/avatar-user2.svg" alt="プロフィールアイコン" width="133" height="133">
+        </div>
+        <div class="profile-name"><span id="user-name-text">鈴木 花子</span></div>
+        <div class="profile-handle"><span id="user-handle">@hanako_suzu</span> <span class="follows-you" id="user-follows-you">フォローされています</span></div>
+        <div class="profile-bio" id="user-bio">高校2年 / 写真部 / 週末はカフェめぐり。オープンキャンパスで体験授業受けてきます</div>
+        <div class="profile-meta">
+          <span class="profile-meta-item"><svg><use href="#i-map-pin"></use></svg><span id="user-location">どこかの高校</span></span>
+          <span class="profile-meta-item"><svg><use href="#i-calendar"></use></svg><span id="user-joined">2025年1月からYを利用しています</span></span>
+        </div>
+        <div class="profile-stats">
+          <span><b id="user-following-count">256</b> フォロー中</span>
+          <span><b id="user-followers-count">1,024</b> フォロワー</span>
+        </div>
+      </div>
+      <div class="tabs" id="user-tabs">
+        <div class="tab active"><span>ポスト</span></div>
+        <div class="tab"><span>返信</span></div>
+        <div class="tab"><span>ハイライト</span></div>
+        <div class="tab"><span>メディア</span></div>
+        <div class="tab"><span>いいね</span></div>
+      </div>
+      <div id="user-posts"></div>
+    </section>
+
+    <!-- ---------------- コミュニティ ビュー（参加ボタンはその場だけ反映） ---------------- -->
+    <section class="view" id="view-communities" style="display:none;">
+      <div class="top-header with-back">
+        <button class="header-back" type="button" data-back="home" title="戻る"><svg><use href="#i-arrow-left"></use></svg></button>
+        <div class="top-header-texts"><div class="top-header-title">コミュニティ</div></div>
+      </div>
+      <h2 class="section-title">見つける</h2>
+      <div class="community-item">
+        <div class="community-icon" style="background:#7856ff;">プ</div>
+        <div class="community-texts">
+          <div class="bold">プロコン部</div>
+          <div class="sub"><span class="community-members">32</span>人のメンバー · 部活動</div>
+          <div class="community-desc">作ったアプリやゲームを見せ合う部活のコミュニティです</div>
+        </div>
+        <button class="follow-btn community-join" type="button">参加する</button>
+      </div>
+      <div class="community-item">
+        <div class="community-icon" style="background:#1d9bf0;">W</div>
+        <div class="community-texts">
+          <div class="bold">Web制作はじめの一歩</div>
+          <div class="sub"><span class="community-members">1,280</span>人のメンバー · テクノロジー</div>
+          <div class="community-desc">HTMLとCSSを触り始めた人のための質問・作品共有の場</div>
+        </div>
+        <button class="follow-btn community-join" type="button">参加する</button>
+      </div>
+      <div class="community-item">
+        <div class="community-icon" style="background:#00ba7c;">オ</div>
+        <div class="community-texts">
+          <div class="bold">オープンキャンパス参加者</div>
+          <div class="sub"><span class="community-members">86</span>人のメンバー · 学校</div>
+          <div class="community-desc">体験授業の感想や、当日の写真を共有しよう</div>
+        </div>
+        <button class="follow-btn community-join" type="button">参加する</button>
+      </div>
+      <div class="community-item">
+        <div class="community-icon" style="background:#f91880;">カ</div>
+        <div class="community-texts">
+          <div class="bold">カフェめぐり部</div>
+          <div class="sub"><span class="community-members">412</span>人のメンバー · 趣味</div>
+          <div class="community-desc">行ってよかったカフェを写真つきで紹介しあうコミュニティ</div>
+        </div>
+        <button class="follow-btn community-join" type="button">参加する</button>
+      </div>
+    </section>
+
+    <!-- ---------------- プレミアム ビュー（授業用デモなので購入はできない） ---------------- -->
+    <section class="view" id="view-premium" style="display:none;">
+      <div class="top-header with-back">
+        <button class="header-back" type="button" data-back="home" title="戻る"><svg><use href="#i-arrow-left"></use></svg></button>
+        <div class="top-header-texts"><div class="top-header-title">プレミアム</div></div>
+      </div>
+      <div class="premium-hero">
+        <div class="premium-hero-title">プレミアムにアップグレード</div>
+        <div class="premium-hero-sub">授業用デモの架空プランです。実際には購入できません。</div>
+        <div class="billing-toggle">
+          <button type="button" class="billing-opt active" data-billing="year">年間 <span class="billing-save">お得</span></button>
+          <button type="button" class="billing-opt" data-billing="month">月間</button>
+        </div>
+      </div>
+      <div class="plan-list">
+        <div class="plan-card" data-plan="basic">
+          <div class="plan-name">ベーシック</div>
+          <div class="plan-price"><span class="plan-amount" data-year="300" data-month="368">300</span>円<span class="plan-per">/月</span></div>
+          <ul class="plan-features">
+            <li>ポストの編集</li>
+            <li>長いポスト</li>
+            <li>返信の表示順アップ（小）</li>
+          </ul>
+        </div>
+        <div class="plan-card selected" data-plan="premium">
+          <div class="plan-name">プレミアム</div>
+          <div class="plan-price"><span class="plan-amount" data-year="900" data-month="980">900</span>円<span class="plan-per">/月</span></div>
+          <ul class="plan-features">
+            <li>ベーシックのすべての機能</li>
+            <li>認証バッジ</li>
+            <li>広告の表示が半分に</li>
+            <li>Yアシスタントの回数アップ</li>
+          </ul>
+        </div>
+        <div class="plan-card" data-plan="plus">
+          <div class="plan-name">プレミアムプラス</div>
+          <div class="plan-price"><span class="plan-amount" data-year="1,960" data-month="2,590">1,960</span>円<span class="plan-per">/月</span></div>
+          <ul class="plan-features">
+            <li>プレミアムのすべての機能</li>
+            <li>広告なし</li>
+            <li>返信の表示順アップ（最大）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="premium-footer">
+        <button type="button" class="premium-card-btn premium-buy" id="premium-buy">購読する</button>
+        <div class="premium-msg" id="premium-msg"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 右サイドバー ================= -->
+  <aside class="right-side">
+    <div class="right-search">
+      <div class="search-box" id="open-search-view">
+        <svg class="search-input-icon"><use href="#i-search"></use></svg> 検索
+      </div>
+    </div>
+
+    <div class="panel premium-card">
+      <h3>プレミアムにサブスクライブ</h3>
+      <div class="premium-card-body">サブスクライブして新機能を利用しましょう。対象になると、広告収益の分配を受け取れます。</div>
+      <button class="premium-card-btn" type="button" data-go="premium">購入する</button>
+    </div>
+
+    <div class="panel">
+      <h3>いまどうしてる？</h3>
+      <div class="row trend-row">
+        <div class="trend-texts">
+          <div class="sub">プログラミング · トレンド</div>
+          <div class="bold">#なんちゃってハッキング</div>
+          <div class="sub">1,204件のポスト</div>
+        </div>
+        <button class="trend-more" type="button"><svg><use href="#i-more"></use></svg></button>
+      </div>
+      <div class="row trend-row">
+        <div class="trend-texts">
+          <div class="sub">学校 · トレンド</div>
+          <div class="bold">#オープンキャンパス</div>
+          <div class="sub">856件のポスト</div>
+        </div>
+        <button class="trend-more" type="button"><svg><use href="#i-more"></use></svg></button>
+      </div>
+      <div class="row trend-row">
+        <div class="trend-texts">
+          <div class="sub">部活動 · トレンド</div>
+          <div class="bold">#プロコン部</div>
+          <div class="sub">312件のポスト</div>
+        </div>
+        <button class="trend-more" type="button"><svg><use href="#i-more"></use></svg></button>
+      </div>
+      <div class="row panel-more">さらに表示</div>
+    </div>
+
+    <div class="panel">
+      <h3>おすすめユーザー</h3>
+      <div class="row follow-row user-link" data-user="hanako">
+        <img src="images/avatar-user2.svg" alt="">
+        <div class="info">
+          <div class="bold">鈴木 花子</div>
+          <div class="sub">@hanako_suzu</div>
+        </div>
+        <button class="follow-btn" type="button">フォロー</button>
+      </div>
+      <div class="row follow-row user-link" data-user="jiro">
+        <img src="images/avatar-user3.svg" alt="">
+        <div class="info">
+          <div class="bold">佐藤 次郎</div>
+          <div class="sub">@jiro_sato</div>
+        </div>
+        <button class="follow-btn" type="button">フォロー</button>
+      </div>
+      <div class="row panel-more">さらに表示</div>
+    </div>
+
+    <div class="footer-links">
+      利用規約 | プライバシーポリシー | Cookieのポリシー | アクセシビリティ | 広告情報 | もっと見る … © 2026 Y（授業用デモ・架空のSNS）
+    </div>
+  </aside>
+
+</div>
+
+<!-- ================= 投稿フォーム（モーダル） ================= -->
+<div class="compose-overlay" id="compose-overlay">
+  <div class="compose-modal" id="compose-modal">
+    <div class="compose-header">
+      <button class="compose-close" id="compose-close"><svg><use href="#i-close"></use></svg></button>
+      <span class="compose-drafts">下書き</span>
+    </div>
+    <div class="compose-body">
+      <img id="compose-avatar" src="images/avatar-default.svg" class="compose-avatar" alt="">
+      <div class="compose-input-area">
+        <textarea id="compose-textarea" class="compose-textarea" placeholder="いまどうしてる？" maxlength="280"></textarea>
+        <div class="compose-audience"><svg><use href="#i-globe"></use></svg>全員が返信できます</div>
+      </div>
+    </div>
+    <div class="compose-toolbar">
+      <button class="compose-tool-btn" type="button" title="画像を追加"><svg><use href="#i-image"></use></svg></button>
+      <button class="compose-tool-btn" type="button" title="GIFを追加"><svg><use href="#i-gif"></use></svg></button>
+      <button class="compose-tool-btn" type="button" title="投票を作成"><svg><use href="#i-poll"></use></svg></button>
+      <button class="compose-tool-btn" type="button" title="絵文字を追加"><svg><use href="#i-emoji"></use></svg></button>
+      <button class="compose-tool-btn" type="button" title="予約投稿"><svg><use href="#i-schedule"></use></svg></button>
+    </div>
+    <div class="compose-footer">
+      <svg class="char-ring" viewBox="0 0 24 24" width="24" height="24">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="#2f3336" stroke-width="2"/>
+        <circle id="compose-ring-progress" cx="12" cy="12" r="10" fill="none" stroke="#1d9bf0" stroke-width="2" stroke-dasharray="62.8" stroke-dashoffset="62.8" transform="rotate(-90 12 12)"/>
+      </svg>
+      <span class="compose-counter" id="compose-counter"></span>
+      <span class="compose-divider"></span>
+      <button class="post-submit-btn" id="compose-submit" disabled>ポストする</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= プロフィール編集フォーム（モーダル） ================= -->
+<div class="compose-overlay" id="edit-profile-overlay">
+  <div class="compose-modal edit-profile-modal">
+    <div class="compose-header">
+      <button class="compose-close" id="edit-profile-close"><svg><use href="#i-close"></use></svg></button>
+      <div class="edit-profile-title">プロフィールを編集</div>
+    </div>
+    <div class="edit-profile-body">
+      <label>名前</label>
+      <input type="text" id="edit-name-input" class="edit-profile-input" maxlength="50">
+
+      <label>自己紹介</label>
+      <textarea id="edit-bio-input" class="edit-profile-textarea" maxlength="160"></textarea>
+
+      <label>アイコン画像のファイル名（images/フォルダ内）</label>
+      <input type="text" id="edit-avatar-input" class="edit-profile-input" placeholder="avatar-default.svg">
+    </div>
+    <div class="compose-footer">
+      <button class="post-submit-btn" id="edit-profile-save">保存する</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
